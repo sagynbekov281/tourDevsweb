@@ -1,0 +1,74 @@
+{
+ "nav": {
+  "home": "Home",
+  "services": "Services",
+  "about": "About",
+  "projects": "Projects",
+  "why": "Why us",
+  "pricing": "Pricing",
+  "contacts": "Contacts",
+  "menu": "Menu",
+  "more": "More"
+ },
+ "hero": {
+  "title": "WELCOME TO TURBO DEVS",
+  "sub": "We build websites and apps for your business",
+  "presentation": "View presentation",
+  "contact": "Contact us"
+ },
+ "sections": {
+  "servicesTitle": "OUR SERVICES",
+  "aboutTitle": "ABOUT US",
+  "projectsTitle": "PROJECTS",
+  "whyTitle": "WHY US?",
+  "stagesTitle": "HOW WE WORK",
+  "partnersTitle": "OUR PARTNERS",
+  "plansTitle": "PRICING PLANS",
+  "reviewsTitle": "CLIENT REVIEWS",
+  "toolsTitle": "TOOLS",
+  "faqTitle": "FAQ",
+  "ctaTitle": "LET'S DISCUSS YOUR PROJECT",
+  "ctaButton": "Send a request",
+  "contactTitle": "CONTACT US"
+ },
+ "common": {
+  "all": "View all",
+  "choose": "Choose",
+  "empty": "Content coming soon",
+  "loading": "Loading…",
+  "error": "Failed to load data. Please refresh the page.",
+  "openSite": "Open site",
+  "contactsSoon": "Contacts coming soon",
+  "back": "Back to home",
+  "contactBtn": "Contact",
+  "placeholder": "Placeholder",
+  "preview": "Project preview"
+ },
+ "form": {
+  "name": "Name",
+  "contact": "Phone or e-mail",
+  "message": "Message",
+  "consent": "By clicking “Send” you agree to the processing of personal data.",
+  "privacy": "Policy",
+  "send": "Send",
+  "sending": "Sending…",
+  "ok": "Request sent. We will contact you.",
+  "errName": "Enter your name",
+  "errContact": "Enter a valid phone or e-mail",
+  "errConsent": "Consent to data processing is required",
+  "errSend": "Could not send, please try again",
+  "plan": "Plan",
+  "phName": "Your name",
+  "phContact": "Your phone",
+  "phMessage": "Message (optional)",
+  "demo": "Demo mode: the form is not connected to a server yet."
+ },
+ "seo": {
+  "title": "TURBO DEVS — website and app development",
+  "desc": "TURBO DEVS: mobile apps, online stores, corporate websites, support and SEO."
+ },
+ "privacy": {
+  "title": "Privacy policy"
+ },
+ "notFound": "Page not found"
+}
