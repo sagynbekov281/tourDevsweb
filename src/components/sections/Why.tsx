@@ -22,9 +22,9 @@ export default function Why({ detailed }: { detailed?: boolean }) {
       <div className="grid gap-5 md:grid-cols-2">
         {content.why.map((w, i) => (
           <Reveal key={w.id} delay={i * 80} className="h-full">
-            <div className="card group flex h-full items-start gap-5 !p-7">
-              <span className="grid h-14 w-14 flex-none place-items-center rounded-2xl bg-ac/15 text-ac2 transition group-hover:bg-ac group-hover:text-white"><Icon name={w.icon || 'check'} className="h-7 w-7" /></span>
-              <div><span className="text-xs font-bold text-white/30">0{i + 1}</span><b className="block text-xl italic">{tr(w.title)}</b><p className="mt-1 text-sm text-white/65">{tr(w.text)}</p></div>
+            <div className="card group flex h-full items-start gap-4 !p-5 sm:gap-5 sm:!p-7">
+              <span className="grid h-12 w-12 flex-none place-items-center rounded-2xl bg-ac/15 text-ac2 transition group-hover:bg-ac group-hover:text-white sm:h-14 sm:w-14"><Icon name={w.icon || 'check'} className="h-6 w-6 sm:h-7 sm:w-7" /></span>
+              <div><span className="text-xs font-bold text-white/30">0{i + 1}</span><b className="block text-lg italic sm:text-xl">{tr(w.title)}</b><p className="mt-1 text-sm text-white/65">{tr(w.text)}</p></div>
             </div>
           </Reveal>))}
       </div>
@@ -39,25 +39,31 @@ export default function Why({ detailed }: { detailed?: boolean }) {
   return (
     <Section id="why" title={S('whyTitle', 'sections.whyTitle')} left>
       <div className="grid items-center gap-10 lg:grid-cols-[1fr_1fr]">
+        {/* rows slide in from the left one after another */}
         <div className="divide-y divide-white/10 border-y border-white/10">
-          {content.why.length ? content.why.map(w => (
-            <div key={w.id} className="group flex items-center gap-4 py-5">
-              <span className="grid h-6 w-6 flex-none place-items-center text-ac2"><Icon name={w.icon || 'check'} className="h-5 w-5" /></span>
-              <div className="flex-1"><b className="block text-[15px] font-semibold italic">{tr(w.title)}</b><span className="text-xs italic text-white/55">{tr(w.text)}</span></div>
-              <Icon name="arrow" className="h-5 w-5 flex-none text-white/50 transition group-hover:text-ac2" />
-            </div>)) : <Empty />}
+          {content.why.length ? content.why.map((w, i) => (
+            <Reveal key={w.id} from="left" delay={i * 90}>
+              <div className="group flex items-center gap-4 py-5">
+                <span className="grid h-6 w-6 flex-none place-items-center text-ac2"><Icon name={w.icon || 'check'} className="h-5 w-5" /></span>
+                <div className="flex-1"><b className="block text-[15px] font-semibold italic">{tr(w.title)}</b><span className="text-xs italic text-white/55">{tr(w.text)}</span></div>
+                <Icon name="arrow" className="h-5 w-5 flex-none text-white/50 transition group-hover:text-ac2" />
+              </div>
+            </Reveal>)) : <Empty />}
         </div>
-        <div className="relative mx-auto w-full max-w-lg sm:aspect-square">
-          <div className="sway relative mx-auto aspect-square w-3/4 sm:absolute sm:inset-[14%] sm:w-auto">
-            <Pic srcs={IMAGES.flower} className="absolute inset-0 h-full w-full object-contain drop-shadow-[0_0_60px_rgba(31,107,255,.55)]" fallback={<Flower />} />
+        {/* flower + floating cards slide in from the right */}
+        <Reveal from="right">
+          <div className="relative mx-auto w-full max-w-lg sm:aspect-square">
+            <div className="sway relative mx-auto aspect-square w-3/4 sm:absolute sm:inset-[14%] sm:w-auto">
+              <Pic srcs={IMAGES.flower} className="absolute inset-0 h-full w-full object-contain drop-shadow-[0_0_60px_rgba(31,107,255,.55)]" fallback={<Flower />} />
+            </div>
+            <div className="mt-4 grid gap-3 sm:mt-0 sm:block">
+              {content.callout.map((c, i) => (
+                <div key={c.id} style={{ animationDelay: `${i * 1.3}s` }} className={`floaty rounded-xl border border-white/5 bg-[#14161b]/90 p-3 backdrop-blur sm:absolute sm:w-[44%] ${pos[i % 3]}`}>
+                  <b className="block text-sm font-medium">{tr(c.title)}</b><span className="text-[11px] leading-snug text-white/55">{tr(c.text)}</span>
+                </div>))}
+            </div>
           </div>
-          <div className="mt-4 grid gap-3 sm:mt-0 sm:block">
-            {content.callout.map((c, i) => (
-              <div key={c.id} style={{ animationDelay: `${i * 1.3}s` }} className={`floaty rounded-xl border border-white/5 bg-[#14161b]/90 p-3 backdrop-blur sm:absolute sm:w-[44%] ${pos[i % 3]}`}>
-                <b className="block text-sm font-medium">{tr(c.title)}</b><span className="text-[11px] leading-snug text-white/55">{tr(c.text)}</span>
-              </div>))}
-          </div>
-        </div>
+        </Reveal>
       </div>
     </Section>
   );

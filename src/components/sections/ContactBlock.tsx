@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import ContactForm from '../ContactForm';
 import Icon from '../Icon';
 import Pic from '../Pic';
+import Reveal from '../Reveal';
 import { IMAGES } from '../../data/images';
 import { useTx } from '../../hooks/useTx';
 import { safeUrl } from '../../lib/api';
@@ -29,34 +30,38 @@ export default function ContactBlock({ showTitle }: { showTitle?: boolean }) {
       <div className="mx-auto max-w-6xl px-5">
         {showTitle && <h2 className="h2">{S('contactTitle', 'sections.contactTitle')}</h2>}
         <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:items-stretch">
-          {/* left: logo + text at the top, round social icons at the bottom */}
-          <div className="flex flex-col justify-between gap-10 pt-2">
-            <div>
-              <HomeLink className="font-logo text-xl font-semibold tracking-[.12em]">TURBODEVS</HomeLink>
-              <p className="mt-4 max-w-[20rem] text-[13px] leading-snug text-white">{tr(s.contactAbout) || 'TurboDevs — креативная IT-команда, которая усиливает ваш бизнес с помощью передовых технологий.'}</p>
-            </div>
-            <div className="space-y-4">
-              {rows.map(([type, label, url]) => { const h = href(type, label, url); const inner = <><Ring name={type} />{label}</>;
-                return h ? <a key={label} className={line} href={h} target="_blank" rel="noopener noreferrer">{inner}</a> : <div key={label} className={line}>{inner}</div>; })}
-              <a className={line} href={`https://wa.me/${phone.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer"><Ring name="whatsapp" />{phone}</a>
-            </div>
-          </div>
-          {/* right: card with map, address and the form */}
-          <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-[#0c1c3f] via-[#07122a] to-[#04060b] p-6 shadow-[0_0_60px_rgba(13,99,255,.15)] sm:p-8">
-            <div className="flex items-start gap-4">
-              <div className="grid h-16 w-16 flex-none place-items-center overflow-hidden rounded-lg bg-[#1a2540] text-ac2">
-                <Pic srcs={[safeUrl(s.mapImage), ...IMAGES.map]} className="h-full w-full object-cover" fallback={<Icon name="pin" className="h-7 w-7" />} />
+          {/* left (slides in from the left): logo + text at the top, round social icons at the bottom */}
+          <Reveal from="left" className="h-full">
+            <div className="flex h-full flex-col justify-between gap-10 pt-2">
+              <div>
+                <HomeLink className="font-logo text-xl font-semibold tracking-[.12em]">TURBODEVS</HomeLink>
+                <p className="mt-4 max-w-[20rem] text-[13px] leading-snug text-white">{tr(s.contactAbout) || 'TurboDevs — креативная IT-команда, которая усиливает ваш бизнес с помощью передовых технологий.'}</p>
               </div>
-              <div className="min-w-0 space-y-2.5 text-[13px] text-white">
-                <p className="flex items-center gap-2 font-medium"><Icon name="pin" className="h-4 w-4 flex-none text-ac2" />{tr(s.geoLabel)}</p>
-                {s.address && <p className="flex items-center gap-2"><Icon name="building2" className="h-4 w-4 flex-none text-ac2" />{tr(s.address)}</p>}
-                {s.hours && <p className="flex items-center gap-2"><Icon name="clock" className="h-4 w-4 flex-none text-ac2" />График работы: {s.hours}</p>}
+              <div className="space-y-4">
+                {rows.map(([type, label, url]) => { const h = href(type, label, url); const inner = <><Ring name={type} />{label}</>;
+                  return h ? <a key={label} className={line} href={h} target="_blank" rel="noopener noreferrer">{inner}</a> : <div key={label} className={line}>{inner}</div>; })}
+                <a className={line} href={`https://wa.me/${phone.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer"><Ring name="whatsapp" />{phone}</a>
               </div>
             </div>
-            <h3 className="mt-10 text-sm font-bold text-white md:mt-14">{tr(s.formTitle)}</h3>
-            <p className="mb-5 mt-1.5 max-w-sm text-[11px] leading-snug text-white/80">{tr(s.formSub)}</p>
-            <ContactForm />
-          </div>
+          </Reveal>
+          {/* right (slides in from the right): card with map, address and the form */}
+          <Reveal from="right" delay={120} className="h-full">
+            <div className="h-full rounded-3xl border border-white/10 bg-gradient-to-b from-[#0c1c3f] via-[#07122a] to-[#04060b] p-5 shadow-[0_0_60px_rgba(13,99,255,.15)] sm:p-8">
+              <div className="flex items-start gap-4">
+                <div className="grid h-16 w-16 flex-none place-items-center overflow-hidden rounded-lg bg-[#1a2540] text-ac2">
+                  <Pic srcs={[safeUrl(s.mapImage), ...IMAGES.map]} className="h-full w-full object-cover" fallback={<Icon name="pin" className="h-7 w-7" />} />
+                </div>
+                <div className="min-w-0 space-y-2.5 text-[13px] text-white">
+                  <p className="flex items-center gap-2 font-medium"><Icon name="pin" className="h-4 w-4 flex-none text-ac2" />{tr(s.geoLabel)}</p>
+                  {s.address && <p className="flex items-center gap-2"><Icon name="building2" className="h-4 w-4 flex-none text-ac2" />{tr(s.address)}</p>}
+                  {s.hours && <p className="flex items-center gap-2"><Icon name="clock" className="h-4 w-4 flex-none text-ac2" />График работы: {s.hours}</p>}
+                </div>
+              </div>
+              <h3 className="mt-10 text-sm font-bold text-white md:mt-14">{tr(s.formTitle)}</h3>
+              <p className="mb-5 mt-1.5 max-w-sm text-[11px] leading-snug text-white/80">{tr(s.formSub)}</p>
+              <ContactForm />
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

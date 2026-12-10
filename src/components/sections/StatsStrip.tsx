@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Section } from '../ui';
+import Reveal from '../Reveal';
 import { useTx } from '../../hooks/useTx';
 // "3", "75+", "20" count up from 0 when the strip scrolls into view
 function Count({ value }: { value: string }) {
@@ -28,11 +29,13 @@ export default function StatsStrip() {
   return (
     <Section>
       <div className="grid gap-4 sm:grid-cols-3">
-        {content.stat.map(s => (
-          <div key={s.id} className="card text-center">
-            <b className="block bg-gradient-to-b from-[#c4dbff] to-[#4d93ff] bg-clip-text text-5xl font-extrabold italic text-transparent md:text-6xl"><Count value={tr(s.value)} /></b>
-            <span className="mt-2 block text-sm text-white/70">{tr(s.label)}</span>
-          </div>))}
+        {content.stat.map((s, i) => (
+          <Reveal key={s.id} delay={i * 100} className="h-full">
+            <div className="card h-full text-center">
+              <b className="block bg-gradient-to-b from-[#c4dbff] to-[#4d93ff] bg-clip-text text-5xl font-extrabold italic text-transparent md:text-6xl"><Count value={tr(s.value)} /></b>
+              <span className="mt-2 block text-sm text-white/70">{tr(s.label)}</span>
+            </div>
+          </Reveal>))}
       </div>
     </Section>
   );

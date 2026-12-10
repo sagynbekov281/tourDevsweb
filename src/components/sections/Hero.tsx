@@ -25,7 +25,7 @@ export default function Hero() {
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-bg to-transparent" />
       <div className="rise relative mx-auto flex max-w-4xl flex-col items-center text-center">
         {(tag || text) && <div className="mb-8">{isInternal(badgeLink) ? <Link to={badgeLink} className={badgeCls}>{badgeInner}</Link> : <a href={badgeLink} target="_blank" rel="noopener noreferrer" className={badgeCls}>{badgeInner}</a>}</div>}
-        <h1 className="text-4xl font-extrabold uppercase leading-[1.05] sm:text-5xl md:text-6xl lg:text-[4.5rem]">
+        <h1 className="text-[2rem] min-[400px]:text-4xl font-extrabold uppercase leading-[1.05] sm:text-5xl md:text-6xl lg:text-[4.5rem]">
           {parts.map((p, i) => /^turbo devs$/i.test(p)
             ? <span key={i} className="block bg-gradient-to-b from-[#c4dbff] to-[#4d93ff] bg-clip-text text-transparent">{p}</span>
             : <span key={i}>{p.trim()}</span>)}
