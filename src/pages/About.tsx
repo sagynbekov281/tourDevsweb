@@ -1,7 +1,8 @@
-import { PageHead } from '../components/ui';
+import PageHero from '../components/PageHero';
 import About from '../components/sections/About';
+import StatsStrip from '../components/sections/StatsStrip';
+import Why from '../components/sections/Why';
 import Partners from '../components/sections/Partners';
 import Reviews from '../components/sections/Reviews';
-import Cta from '../components/sections/Cta';
 import { useTx } from '../hooks/useTx';
-export default function AboutPage() { const { t } = useTx(); return <><PageHead title={t('nav.about')} /><About /><Partners /><Reviews /><Cta /></>; }
+export default function AboutPage() { const { t } = useTx(); return <><PageHero title={t('nav.about')} sub={t('pages.about')} /><StatsStrip /><About /><Why /><Partners /><Reviews /></>; }

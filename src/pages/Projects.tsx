@@ -1,5 +1,6 @@
-import { PageHead } from '../components/ui';
+import PageHero from '../components/PageHero';
 import Projects from '../components/sections/Projects';
-import Cta from '../components/sections/Cta';
+import Partners from '../components/sections/Partners';
+import Reviews from '../components/sections/Reviews';
 import { useTx } from '../hooks/useTx';
-export default function ProjectsPage() { const { t } = useTx(); return <><PageHead title={t('nav.projects')} /><Projects /><Cta /></>; }
+export default function ProjectsPage() { const { t } = useTx(); return <><PageHero title={t('nav.projects')} sub={t('pages.projects')} /><Projects filterable /><Partners /><Reviews /></>; }

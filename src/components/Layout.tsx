@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useTx } from '../hooks/useTx';
+import HomeLink from './HomeLink';
 // Header menu as in the mockup. Projects / FAQ live on their own pages (see footer links).
 const LINKS = [['/services', 'services'], ['/about', 'about'], ['/why', 'why'], ['/pricing', 'pricing'], ['/contacts', 'contacts']] as const;
 const FOOT = [['/', 'home'], ...LINKS.slice(0, 1), ['/projects', 'projects'], ...LINKS.slice(1)] as const;
@@ -22,7 +23,7 @@ function Header() {
   return (
     <header className={`fixed inset-x-0 top-0 z-30 transition-colors ${sc || open ? 'bg-bg/85 backdrop-blur-md' : 'bg-transparent'}`}>
       <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between px-5">
-        <Link to="/" className="rounded-lg border border-white/15 bg-black px-4 py-2.5 text-base font-bold tracking-wide">TURBODEVS</Link>
+        <HomeLink className="rounded-lg border border-white/15 bg-black px-4 py-2.5 font-logo text-sm font-semibold tracking-[.12em]">TURBODEVS</HomeLink>
         <div className="flex items-center gap-3">
           <nav aria-label="Main" className={`${open ? 'flex' : 'hidden'} absolute left-0 right-0 top-[72px] flex-col divide-y divide-line border-b border-line bg-[#070b16] px-5 pb-3 lg:static lg:flex lg:flex-row lg:items-center lg:gap-6 lg:divide-y-0 lg:border-0 lg:bg-transparent lg:p-0`}>
             {phone && <a href={`tel:${phone.replace(/[^\d+]/g, '')}`} className="block py-3.5 text-[13px] text-white hover:text-ac2 lg:py-1">{phone}</a>}
@@ -56,9 +57,7 @@ function Seo() {
 export default function Layout() {
   const { t, tr, content } = useTx();
   const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
   return (
     <div className="flex min-h-screen flex-col">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-ac focus:px-3 focus:py-2">Skip</a>
@@ -66,8 +65,9 @@ export default function Layout() {
       <main id="main" className="flex-1 pt-[72px]"><Outlet /></main>
       {pathname !== '/contacts' && <Link to="/contacts" className="btn fixed bottom-4 right-4 z-20 !rounded-full lg:hidden" style={{ marginBottom: 'env(safe-area-inset-bottom)' }}>{t('common.contactBtn')}</Link>}
       <footer className="border-t border-line px-5 py-6 text-center text-sm text-mut">
-        <nav className="mb-2 flex flex-wrap justify-center gap-x-5 gap-y-1">{FOOT.map(([to, k]) => <Link key={to} to={to} className="hover:text-ac2">{t(`nav.${k}`)}</Link>)}<Link to="/privacy" className="hover:text-ac2">{t('form.privacy')}</Link></nav>
-        {tr(content.settings.footer) || '© TURBO DEVS'}
+        <nav className="mb-2 flex flex-wrap justify-center gap-x-5 gap-y-1">{FOOT.map(([to, k]) => to === '/'
+  ? <HomeLink key={to} className="hover:text-ac2">{t(`nav.${k}`)}</HomeLink>
+  : <Link key={to} to={to} className="hover:text-ac2">{t(`nav.${k}`)}</Link>)}</nav>
       </footer>
     </div>
   );

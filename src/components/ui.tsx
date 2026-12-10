@@ -6,7 +6,7 @@ export function Section({ id, title, sub, alt, left, children }: { id?: string; 
     <section id={id} className={`rise py-14 md:py-20 ${alt ? 'bg-card/50' : ''}`}>
       <div className="mx-auto max-w-6xl px-5">
         {title && <h2 className={`h2 ${left ? '!text-left' : ''}`}>{title}</h2>}
-        {sub && <p className={`-mt-6 mb-10 max-w-2xl whitespace-pre-line text-sm italic text-white/70 md:text-base ${left ? '' : 'mx-auto text-center'}`}>{sub}</p>}
+        {sub && <p className={`-mt-6 mb-10 max-w-2xl whitespace-pre-line text-sm text-white md:text-base ${left ? '' : 'mx-auto text-center'}`}>{sub}</p>}
         {children}
       </div>
     </section>
