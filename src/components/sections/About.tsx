@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Section, Hl } from '../ui';
 import Pic from '../Pic';
 import Reveal from '../Reveal';
+import CountUp from '../CountUp';
 import { IMAGES } from '../../data/images';
 import { useTx } from '../../hooks/useTx';
 import { safeUrl } from '../../lib/api';
@@ -23,23 +24,29 @@ export default function About() {
             </div>
           </div>
         </Reveal>
-        {/* numbers + text — slide in from the right */}
-        <Reveal from="right" className="h-full">
-          <div className="flex h-full flex-col">
-            {content.stat.map((st, i) => (
-              <div key={st.id} className="grid items-center gap-4 border-b border-white/10 py-7 first:pt-2 sm:grid-cols-2">
+        <div className="flex h-full flex-col">
+          {content.stat.map((st, i) => (
+            <Reveal key={st.id} from="right" delay={i * 130}>
+              <div className="grid items-center gap-4 border-b border-white/10 py-7 first:pt-2 sm:grid-cols-2">
                 <div className="flex items-center gap-4">
-                  <span className="grid h-12 w-12 flex-none place-items-center rounded-full border border-ac bg-black text-sm font-semibold">{tr(st.value)}</span>
+                  <span className="grid h-12 w-12 flex-none place-items-center rounded-full border border-ac bg-black text-sm font-semibold"><CountUp value={tr(st.value)} /></span>
                   <span className="text-sm text-white">{tr(st.label)}</span>
                 </div>
                 <p className="text-[11px] leading-relaxed text-white/45">{tr(paras[i])}</p>
-              </div>))}
-            <div className="mt-auto flex flex-col-reverse items-stretch gap-5 pt-8 sm:flex-row sm:items-end sm:justify-between">
+              </div>
+            </Reveal>))}
+          <div className="mt-auto flex flex-col-reverse items-stretch gap-5 pt-8 sm:flex-row sm:items-end sm:justify-between">
+            <Reveal from="left" delay={content.stat.length * 130}>
               <p className="max-w-[11rem] text-xs leading-relaxed text-white/45">{tr(s.aboutBottom)}</p>
-              {tr(s.aboutCardValue) && <div className="flex min-h-[150px] w-full flex-col justify-between rounded-2xl bg-gradient-to-br from-[#2f80ff] to-[#0a2d73] p-5 sm:w-[180px]"><b className="text-3xl font-bold italic">{tr(s.aboutCardValue)}</b><span className="text-[11px] leading-snug text-white">{tr(s.aboutCardText)}</span></div>}
-            </div>
+            </Reveal>
+            {tr(s.aboutCardValue) && <Reveal from="up" delay={content.stat.length * 130 + 100} className="w-full sm:w-[180px]">
+              <div className="floaty glow-pulse flex min-h-[150px] w-full flex-col justify-between rounded-2xl bg-gradient-to-br from-[#2f80ff] to-[#0a2d73] p-5">
+                <b className="text-3xl font-bold italic"><CountUp value={tr(s.aboutCardValue)} /></b>
+                <span className="text-[11px] leading-snug text-white">{tr(s.aboutCardText)}</span>
+              </div>
+            </Reveal>}
           </div>
-        </Reveal>
+        </div>
       </div>
     </Section>
   );

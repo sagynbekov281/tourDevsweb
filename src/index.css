@@ -3,8 +3,11 @@
 @tailwind utilities;
 
 @layer base {
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
   body { @apply bg-bg text-tx antialiased overflow-x-clip; background-image: radial-gradient(700px 420px at 100% 0, rgba(70,40,220,.28), transparent 70%), radial-gradient(700px 600px at 0 55%, rgba(13,99,255,.18), transparent 70%); background-repeat: no-repeat; }
+  @supports not (overflow-x: clip) {
+    html, body { overflow-x: hidden; }
+  }
   :focus-visible { outline: 3px solid #4d93ff; outline-offset: 2px; }
   input, textarea { @apply w-full min-h-[52px] rounded-xl border border-white/5 bg-[#171a22] px-4 py-3 text-sm text-tx placeholder:text-mut/70; }
 }
@@ -20,7 +23,12 @@
 }
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 .rise { animation: rise .5s ease both; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .rise { animation: none; } }
+@keyframes aurora-drift {
+  0%, 100% { transform: translateX(calc(-50% - 22px)) scale(.92); opacity: .65; }
+  50% { transform: translateX(calc(-50% + 22px)) scale(1.08); opacity: 1; }
+}
+.hero-aurora { animation: aurora-drift 12s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .rise, .hero-aurora { animation: none; } }
 
 /* ---------- animations ---------- */
 @keyframes sway { 0% { transform: translateX(-16px) rotate(-3deg); } 100% { transform: translateX(16px) rotate(3deg); } }
@@ -40,6 +48,6 @@
 .code-line { overflow: hidden; white-space: nowrap; width: 0; animation: typeline 8s steps(30) infinite; }
 .cursor { animation: blink 1s steps(1) infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .sway, .floaty, .glow-pulse, .orbit, .orbit-rev, .orbit-dots, .cursor { animation: none; }
+  .sway, .floaty, .glow-pulse, .orbit, .orbit-rev, .orbit-dots, .cursor, .hero-aurora { animation: none; }
   .code-line { animation: none; width: var(--w, 100%); }
 }
