@@ -19,19 +19,19 @@ export default function Why({ detailed }: { detailed?: boolean }) {
   const pos = ['sm:left-[6%] sm:top-[2%]', 'sm:right-0 sm:top-[38%]', 'sm:bottom-[2%] sm:left-[30%]'];
   if (detailed) return (
     <Section id="why" title={undefined}>
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="card-grid grid gap-5 md:grid-cols-2">
         {content.why.map((w, i) => (
           <Reveal key={w.id} delay={i * 80} className="h-full">
-            <div className="card group flex h-full items-start gap-4 !p-5 sm:gap-5 sm:!p-7">
+            <div className="card group flex h-full items-start gap-4 !p-4 sm:gap-5 sm:!p-7">
               <span className="grid h-12 w-12 flex-none place-items-center rounded-2xl bg-ac/15 text-ac2 transition group-hover:bg-ac group-hover:text-white sm:h-14 sm:w-14"><Icon name={w.icon || 'check'} className="h-6 w-6 sm:h-7 sm:w-7" /></span>
               <div><span className="text-xs font-bold text-white/30">0{i + 1}</span><b className="block text-lg italic sm:text-xl">{tr(w.title)}</b><p className="mt-1 text-sm text-white/65">{tr(w.text)}</p></div>
             </div>
           </Reveal>))}
       </div>
-      <div className="mt-5 grid gap-5 md:grid-cols-3">
+      <div className="card-grid mt-5 grid gap-5 md:grid-cols-3">
         {content.callout.map((c, i) => (
           <Reveal key={c.id} delay={i * 100} className="h-full">
-            <div className="h-full rounded-2xl border border-ac/30 bg-gradient-to-br from-[#0f2a66] to-[#070a14] p-6"><b className="text-lg">{tr(c.title)}</b><p className="mt-2 text-sm text-white/70">{tr(c.text)}</p></div>
+            <div className="h-full rounded-2xl border border-ac/30 bg-gradient-to-br from-[#0f2a66] to-[#070a14] p-5 sm:p-6"><b className="text-lg">{tr(c.title)}</b><p className="mt-2 text-sm text-white/70">{tr(c.text)}</p></div>
           </Reveal>))}
       </div>
     </Section>

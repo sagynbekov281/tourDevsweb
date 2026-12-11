@@ -4,7 +4,7 @@ import { useTx } from '../hooks/useTx';
 export function Section({ id, title, sub, alt, left, children }: { id?: string; title?: string; sub?: string; alt?: boolean; left?: boolean; children: ReactNode }) {
   return (
     <section id={id} className={`rise py-14 md:py-20 ${alt ? 'bg-card/50' : ''}`}>
-      <div className="mx-auto max-w-6xl px-5">
+      <div className="mx-auto max-w-6xl px-6 md:px-8">
         {title && <h2 className={`h2 ${left ? '!text-left' : ''}`}>{title}</h2>}
         {sub && <p className={`-mt-6 mb-10 max-w-2xl whitespace-pre-line text-sm text-white md:text-base ${left ? '' : 'mx-auto text-center'}`}>{sub}</p>}
         {children}

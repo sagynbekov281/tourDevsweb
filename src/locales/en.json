@@ -33,6 +33,7 @@
  },
  "common": {
   "all": "View all",
+  "allProjects": "All projects",
   "choose": "Choose",
   "empty": "Content coming soon",
   "loading": "Loading…",

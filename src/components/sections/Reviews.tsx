@@ -7,7 +7,7 @@ export default function Reviews() {
   if (!content.review.length) return null;
   return (
     <Section id="reviews" title={S('reviewsTitle', 'sections.reviewsTitle')}>
-      <div className="grid-auto">
+      <div className="card-grid grid-auto">
         {content.review.map((r, i) => (
           <Reveal key={r.id} delay={i * 90} className="h-full">
             <figure className="card flex h-full flex-col">

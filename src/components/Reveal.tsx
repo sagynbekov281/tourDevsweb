@@ -27,7 +27,7 @@ export default function Reveal({ children, delay = 0, className = '', from = 'au
   }, [from]);
   return (
     <div ref={ref} style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-[opacity,translate] duration-700 ease-out motion-reduce:transition-none ${on ? 'opacity-100 [translate:0_0]' : `${HIDDEN[dir]} motion-reduce:opacity-100 motion-reduce:[translate:0_0]`} ${className}`}>
+      className={`transition-[opacity,translate] duration-500 ease-out motion-reduce:transition-none ${on ? 'opacity-100 [translate:0_0]' : `${HIDDEN[dir]} motion-reduce:opacity-100 motion-reduce:[translate:0_0]`} ${className}`}>
       {children}
     </div>
   );

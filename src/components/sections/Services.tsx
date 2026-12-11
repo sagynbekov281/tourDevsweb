@@ -14,7 +14,7 @@ export default function Services({ detailed }: { detailed?: boolean }) {
   return (
     <Section id="services" title={detailed ? undefined : S('servicesTitle', 'sections.servicesTitle')}>
       {detailed ? (
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="card-grid grid gap-5 md:grid-cols-2">
           {content.service.length ? content.service.map((s, i) => {
             const cnt = rel(s).length, feats = lines(tr(s.features));
             return (
@@ -34,7 +34,7 @@ export default function Services({ detailed }: { detailed?: boolean }) {
           }) : <Empty />}
         </div>
       ) : (
-        <div className="mx-auto grid max-w-4xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="card-grid mx-auto grid max-w-4xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {content.service.length ? content.service.map((s, i) => {
             const blue = i % 2 === 0, clickable = rel(s).length > 0;
             return (

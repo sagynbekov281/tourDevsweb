@@ -8,7 +8,7 @@ export default function Faq() {
   if (!content.faq.length) return null;
   return (
     <Section id="faq" title={S('faqTitle', 'sections.faqTitle')}>
-      <div className="mx-auto max-w-3xl space-y-3">
+      <div className="mx-auto max-w-3xl space-y-4">
         {content.faq.map((f, i) => {
           const on = open === f.id;
           return (

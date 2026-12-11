@@ -7,7 +7,7 @@ export default function StatsStrip() {
   if (!content.stat.length) return null;
   return (
     <Section>
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="card-grid grid gap-4 sm:grid-cols-3">
         {content.stat.map((s, i) => (
           <Reveal key={s.id} delay={i * 100} className="h-full">
             <div className="card h-full text-center">

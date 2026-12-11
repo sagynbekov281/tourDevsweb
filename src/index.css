@@ -22,7 +22,7 @@
   .grid-auto { @apply grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))]; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-.rise { animation: rise .5s ease both; }
+.rise { animation: rise .4s ease both; }
 @keyframes aurora-drift {
   0%, 100% { transform: translateX(calc(-50% - 22px)) scale(.92); opacity: .65; }
   50% { transform: translateX(calc(-50% + 22px)) scale(1.08); opacity: 1; }
@@ -44,10 +44,17 @@
 .orbit { animation: spin-cw 70s linear infinite; }                    /* stack icons circle (change 70s = speed) */
 .orbit-rev { animation: spin-ccw 70s linear infinite; }               /* keeps each icon upright */
 .orbit-dots { animation: spin-ccw 120s linear infinite; }
-.stack:hover .orbit, .stack:hover .orbit-rev, .stack:hover .orbit-dots { animation-play-state: paused; }
 .code-line { overflow: hidden; white-space: nowrap; width: 0; animation: typeline 8s steps(30) infinite; }
 .cursor { animation: blink 1s steps(1) infinite; }
 @media (prefers-reduced-motion: reduce) {
   .sway, .floaty, .glow-pulse, .orbit, .orbit-rev, .orbit-dots, .cursor, .hero-aurora { animation: none; }
   .code-line { animation: none; width: var(--w, 100%); }
+}
+@media (max-width: 639px) {
+  .card, .card-blue, .card-dark { padding: 16px; }
+  .card-grid { grid-template-columns: minmax(0, min(400px, 100%)); justify-content: center; }
+}
+.card-grid, .card-row { gap: 24px; }
+@media (max-width: 639px) {
+  .card-grid, .card-row { gap: 20px; }
 }

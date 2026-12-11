@@ -3,17 +3,21 @@ import ContactForm from '../ContactForm';
 import Icon from '../Icon';
 import Pic from '../Pic';
 import Reveal from '../Reveal';
-import { IMAGES } from '../../data/images';
 import { useTx } from '../../hooks/useTx';
 import { safeUrl } from '../../lib/api';
 import HomeLink from '../HomeLink';
 // socials format, one per line: type|label|url   (type: instagram | telegram | whatsapp | link). Empty url is built from the @handle.
-const DEFAULT_SOCIALS = 'instagram|@turbodevs.io|\ntelegram|@altynbekovz|';
+const DEFAULT_SOCIALS = 'instagram|@ihsan_it_academy|https://www.instagram.com/ihsan_it_academy/\ntelegram|@ihsan_it_academy|';
 const parse = (v: unknown) => String(v || '').split('\n').map(l => l.split('|').map(x => x.trim())).filter(r => r[0] && r[1]);
+const whatsappUrl = (value: string) => {
+  const digits = value.replace(/\D/g, '');
+  const number = digits.startsWith('996') ? digits : digits.startsWith('0') ? `996${digits.slice(1)}` : digits;
+  return number ? `https://wa.me/${number}` : '';
+};
 function href(type: string, label: string, url: string) {
   if (safeUrl(url)) return url;
   const h = label.replace(/^@/, '');
-  return type === 'instagram' ? `https://instagram.com/${h}` : type === 'telegram' ? `https://t.me/${h}` : type === 'whatsapp' ? `https://wa.me/${label.replace(/\D/g, '')}` : '';
+  return type === 'instagram' ? `https://instagram.com/${h}` : type === 'telegram' ? `https://t.me/${h}` : type === 'whatsapp' ? whatsappUrl(label) : '';
 }
 // round icon: white ring + blue gradient disc, as in the design
 function Ring({ name }: { name: string }) {
@@ -23,11 +27,12 @@ export default function ContactBlock({ showTitle }: { showTitle?: boolean }) {
   const { tr, S, content } = useTx();
   const s = content.settings;
   const parsed = parse(s.socials), rows = parsed.length ? parsed : parse(DEFAULT_SOCIALS);   // icons always show, even if the saved settings are empty
-  const phone = String(s.phone || '+996 555 922 522');
+  const phone = String(s.phone || '0555 059 303');
+  const whatsapp = whatsappUrl(phone);
   const line = 'flex items-center gap-4 text-sm text-white hover:text-ac2';
   return (
     <section id="contact" className="rise py-14 md:py-20">
-      <div className="mx-auto max-w-6xl px-5">
+      <div className="mx-auto max-w-6xl px-6 md:px-8">
         {showTitle && <h2 className="h2">{S('contactTitle', 'sections.contactTitle')}</h2>}
         <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:items-stretch">
           {/* left (slides in from the left): logo + text at the top, round social icons at the bottom */}
@@ -40,7 +45,7 @@ export default function ContactBlock({ showTitle }: { showTitle?: boolean }) {
               <div className="space-y-4">
                 {rows.map(([type, label, url]) => { const h = href(type, label, url); const inner = <><Ring name={type} />{label}</>;
                   return h ? <a key={label} className={line} href={h} target="_blank" rel="noopener noreferrer">{inner}</a> : <div key={label} className={line}>{inner}</div>; })}
-                <a className={line} href={`https://wa.me/${phone.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer"><Ring name="whatsapp" />{phone}</a>
+                <a className={line} href={whatsapp} target="_blank" rel="noopener noreferrer"><Ring name="whatsapp" />{phone}</a>
               </div>
             </div>
           </Reveal>
@@ -49,7 +54,7 @@ export default function ContactBlock({ showTitle }: { showTitle?: boolean }) {
             <div className="h-full rounded-3xl border border-white/10 bg-gradient-to-b from-[#0c1c3f] via-[#07122a] to-[#04060b] p-5 shadow-[0_0_60px_rgba(13,99,255,.15)] sm:p-8">
               <div className="flex items-start gap-4">
                 <div className="grid h-16 w-16 flex-none place-items-center overflow-hidden rounded-lg bg-[#1a2540] text-ac2">
-                  <Pic srcs={[safeUrl(s.mapImage), ...IMAGES.map]} className="h-full w-full object-cover" fallback={<Icon name="pin" className="h-7 w-7" />} />
+                  <Pic srcs={[safeUrl(s.mapImage), '/map.png']} alt="Карта: г. Бишкек, ул. Токтогула, 230" className="h-full w-full object-cover" fallback={<Icon name="pin" className="h-7 w-7" />} />
                 </div>
                 <div className="min-w-0 space-y-2.5 text-[13px] text-white">
                   <p className="flex items-center gap-2 font-medium"><Icon name="pin" className="h-4 w-4 flex-none text-ac2" />{tr(s.geoLabel)}</p>
