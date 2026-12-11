@@ -23,9 +23,9 @@ export default function Hero() {
       <Pic srcs={[safeUrl(s.heroImage), ...IMAGES.hero]} className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
         fallback={<div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 h-[560px] w-[560px] -translate-x-1/2 -translate-y-1/2 rounded-full shadow-[0_0_180px_rgba(13,99,255,.35)] md:h-[780px] md:w-[780px] [background:radial-gradient(circle_at_50%_30%,#0d2352,#050b1c_62%,#020409)]" />} />
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-bg to-transparent" />
-      <div className="rise relative mx-auto flex max-w-4xl flex-col items-center text-center">
-        {(tag || text) && <div className="mb-8">{isInternal(badgeLink) ? <Link to={badgeLink} className={badgeCls}>{badgeInner}</Link> : <a href={badgeLink} target="_blank" rel="noopener noreferrer" className={badgeCls}>{badgeInner}</a>}</div>}
-        <h1 className="text-[2rem] min-[400px]:text-4xl font-extrabold uppercase leading-[1.05] sm:text-5xl md:text-6xl lg:text-[4.5rem]">
+      <div className="rise relative mx-auto flex w-full max-w-4xl flex-col items-center text-center">
+        {(tag || text) && <div className="mb-8 max-w-full">{isInternal(badgeLink) ? <Link to={badgeLink} className={badgeCls}>{badgeInner}</Link> : <a href={badgeLink} target="_blank" rel="noopener noreferrer" className={badgeCls}>{badgeInner}</a>}</div>}
+        <h1 className="text-[1.75rem] font-extrabold uppercase leading-[1.1] sm:text-5xl md:text-6xl lg:text-[4.5rem]">
           {parts.map((p, i) => /^turbo devs$/i.test(p)
             ? <span key={i} className="block bg-gradient-to-b from-[#c4dbff] to-[#4d93ff] bg-clip-text text-transparent">{p}</span>
             : <span key={i}>{p.trim()}</span>)}

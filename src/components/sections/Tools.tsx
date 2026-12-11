@@ -51,6 +51,7 @@ export default function Tools() {
   return (
     <Section id="tools">
       <h2 className="mb-4 text-center text-lg font-medium text-white/80">{S('toolsTitle', 'sections.toolsTitle')}</h2>
+      <div className="-mx-5 overflow-x-clip px-5">   {/* the rotating ring must not widen the page on phones */}
       <div className="stack relative mx-auto aspect-square w-full max-w-[640px]">
         {/* blue disc behind the laptop (a bit to the left, like in the design) */}
         <div aria-hidden className="glow-pulse absolute left-[45%] top-1/2 h-[50%] w-[50%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-b from-[#1f64ff] to-[#0a2c86]" />
@@ -79,6 +80,7 @@ export default function Tools() {
               </div>);
           })}
         </div>
+      </div>
       </div>
     </Section>
   );
