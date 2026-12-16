@@ -14,12 +14,15 @@
 @layer components {
   .card-blue { @apply relative flex min-h-[190px] min-w-0 flex-col justify-between rounded-2xl bg-gradient-to-br from-[#1a6dff] to-[#0a47c9] p-5 text-white shadow-[0_12px_40px_rgba(13,99,255,.35)]; }
   .card-dark { @apply relative flex min-h-[190px] min-w-0 flex-col justify-between rounded-2xl border border-white/5 bg-gradient-to-br from-[#171b24] to-[#07090d] p-5 text-white; }
+  .service-card, .service-detail-card { padding: 0; overflow: hidden; box-shadow: 0 12px 40px rgba(13, 99, 255, .3); }
+  .service-card:hover, .service-detail-card:hover { box-shadow: 0 18px 50px rgba(13, 99, 255, .5); }
+  .service-card-content { padding: 20px; }
   .btn { @apply inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#2d7bff] to-[#0b57e8] px-6 font-medium text-white shadow-[0_8px_30px_rgba(13,99,255,.45)] transition hover:brightness-110 disabled:opacity-60; }
   .btn-outline { @apply inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-white/80 bg-black/70 px-6 font-medium text-white transition hover:bg-white/10; }
   .btn-ghost { @apply inline-flex min-h-[52px] items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-6 font-medium text-white transition hover:border-ac2; }
   .card { @apply relative min-w-0 break-words rounded-2xl border border-line bg-gradient-to-br from-card2 to-card p-6 transition-all duration-300 hover:border-ac2 hover:shadow-[0_14px_44px_rgba(31,107,255,.3)] hover:[translate:0_-4px]; }
   .h2 { @apply mb-10 text-center text-2xl font-extrabold uppercase italic md:text-4xl; }
-  .grid-auto { @apply grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))]; }
+  .grid-auto { @apply grid gap-6 [grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))]; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 .rise { animation: rise .4s ease both; }
@@ -52,9 +55,11 @@
 }
 @media (max-width: 639px) {
   .card, .card-blue, .card-dark { padding: 16px; }
+  .service-card, .service-detail-card { padding: 0; }
+  .service-card-content { padding: 16px; }
   .card-grid { grid-template-columns: minmax(0, min(400px, 100%)); justify-content: center; }
 }
-.card-grid, .card-row { gap: 24px; }
+.card-grid, .card-row { gap: 28px; }
 @media (max-width: 639px) {
-  .card-grid, .card-row { gap: 20px; }
+  .card-grid, .card-row { gap: 24px; }
 }
