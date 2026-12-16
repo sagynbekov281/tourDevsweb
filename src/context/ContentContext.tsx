@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 import { emptyContent, type Content } from '../data/types';
 import defaults from '../data/defaults.json';
 import { API, getContent } from '../lib/api';
-const base: Content = { ...emptyContent, ...(defaults as unknown as Partial<Content>) };
+const base: Content = { ...emptyContent, ...(defaults as unknown as Partial<Content>), partner: [], review: [] };
 const CONTACT_UPDATES = [
   ['phone', '+996 555 922 522', 'phone'],
   ['address', 'Город Бишкек, Улица Красная, 8 а/б', 'address'],
@@ -18,10 +18,10 @@ const mergeSettings = (settings: Record<string, any> = {}) => {
   });
   return merged;
 };
-// Projects / partners / reviews / FAQ must never disappear from the page: while the backend has no real published records,
-// clearly marked placeholder cards ("Заглушка") from defaults.json are shown. Set to false before the public launch to hide them instead.
+// Placeholders are retained for projects and FAQ; partner and review sections stay hidden until real records are added.
 export const SHOW_PLACEHOLDERS = true;
 const OPTIONAL = ['project', 'partner', 'review', 'faq'] as const;
+const HIDE_EMPTY_PLACEHOLDERS: readonly string[] = ['partner', 'review'];
 interface Ctx { content: Content; loading: boolean }
 const C = createContext<Ctx>({ content: base, loading: false });
 export const useContent = () => useContext(C);
@@ -29,13 +29,40 @@ export function ContentProvider({ children }: { children: ReactNode }) {
   const [s, set] = useState<Ctx>({ content: base, loading: !!API });
   useEffect(() => {
     if (!API) return;                                    // design mode: built-in content only
-    getContent()
-      .then(c => {
+    let disposed = false, hasLoaded = false, revision = 0, timer: number | undefined;
+    const refresh = async () => {
+      const currentRevision = ++revision;
+      try {
+        const c = await getContent();
+        if (disposed || currentRevision !== revision) return;
         const merged: Content = { ...base, ...c, settings: mergeSettings(c.settings) };
-        OPTIONAL.forEach(k => { if (SHOW_PLACEHOLDERS && !(c[k] && c[k].length)) merged[k] = base[k]; else merged[k] = c[k] || []; });
+        OPTIONAL.forEach(k => {
+          const records = c[k] || [];
+          if (HIDE_EMPTY_PLACEHOLDERS.includes(k)) merged[k] = records.filter(record => !record.placeholder);
+          else if (SHOW_PLACEHOLDERS && !records.length) merged[k] = base[k];
+          else merged[k] = records;
+        });
+        hasLoaded = true;
         set({ content: merged, loading: false });
-      })
-      .catch(() => set({ content: base, loading: false })); // server down: keep the built-in design content, no error banner
+      } catch {
+        if (!disposed && !hasLoaded) {
+          hasLoaded = true;
+          set({ content: base, loading: false });
+        }
+      }
+    };
+    const scheduleRefresh = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => { void refresh(); }, 100);
+    };
+    void refresh();
+    const updates = new EventSource(`${API}/api/updates`);
+    updates.addEventListener('content', scheduleRefresh);
+    return () => {
+      disposed = true;
+      updates.close();
+      window.clearTimeout(timer);
+    };
   }, []);
   return <C.Provider value={s}>{children}</C.Provider>;
 }

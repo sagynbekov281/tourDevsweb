@@ -2,7 +2,7 @@ import type { Content } from '../data/types';
 // Empty VITE_API_URL = "design mode": the site shows built-in content from data/defaults.json and never calls a server.
 export const API = ((import.meta.env.VITE_API_URL as string | undefined) || '').replace(/\/$/, '');
 export async function getContent(): Promise<Content> {
-  const r = await fetch(`${API}/api/content`);
+  const r = await fetch(`${API}/api/content`, { cache: 'no-store' });
   if (!r.ok) throw new Error('content');
   return r.json();
 }
