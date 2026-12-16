@@ -82,7 +82,6 @@ export default function Layout() {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[60] focus:rounded focus:bg-ac focus:px-3 focus:py-2">Skip</a>
       <Seo /><Header />
       <main id="main" className="flex-1 pt-[72px]"><Outlet /></main>
-      {pathname !== '/contacts' && <Link to="/contacts" className="btn fixed bottom-4 right-4 z-20 !rounded-full lg:hidden" style={{ marginBottom: 'env(safe-area-inset-bottom)' }}>{t('common.contactBtn')}</Link>}
       <footer className="border-t border-line px-5 py-6 text-center text-sm text-mut">
         <nav className="mb-2 flex flex-wrap justify-center gap-x-5 gap-y-1">{FOOT.map(([to, k]) => to === '/'
           ? <HomeLink key={to} className="hover:text-ac2">{t(`nav.${k}`)}</HomeLink>
