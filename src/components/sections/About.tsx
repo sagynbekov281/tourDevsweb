@@ -17,7 +17,7 @@ export default function About() {
         {/* photo: /public/ofice.(jpg|png|webp) — slides in from the left */}
         <Reveal from="left" className="h-full">
           <div className="relative h-full min-h-[360px] overflow-hidden rounded-3xl bg-card lg:min-h-[420px]">
-            <Pic srcs={['/ofice.png', safeUrl(s.aboutImage), ...IMAGES.about]} alt="TURBO DEVS" className="absolute inset-0 h-full w-full object-cover"
+            <Pic srcs={['/ofice.png', safeUrl(s.aboutImage), ...IMAGES.about]} alt="ИП Аманбаев" className="absolute inset-0 h-full w-full object-cover"
               fallback={<div className="absolute inset-0 bg-gradient-to-br from-[#10204a] to-[#05070d]" />} />
             <div className="absolute inset-x-0 bottom-0 flex bg-gradient-to-t from-black/50 to-transparent p-4 pt-16">
               <Link to="/contacts" className="inline-flex min-h-[40px] items-center rounded-xl border border-ac bg-black/60 px-7 text-sm text-white hover:bg-ac/20">{t('common.contactBtn')}</Link>

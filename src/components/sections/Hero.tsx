@@ -16,7 +16,6 @@ export default function Hero() {
     <span className="truncate px-1 text-white/90">{text}</span>
     <span className="grid h-7 w-12 flex-none place-items-center rounded-full bg-gradient-to-b from-[#2d7bff] to-[#0b57e8]"><Icon name="arrowRight" className="h-4 w-4" /></span></>;
   const playBtn = <><span className="grid h-5 w-5 place-items-center rounded-full bg-white text-black"><svg viewBox="0 0 24 24" className="h-3 w-3" fill="currentColor" aria-hidden><path d="M8 5v14l11-7z" /></svg></span>{t('hero.presentation')}</>;
-  const parts = title.split(/(TURBO DEVS)/i);
   return (
     <section className="relative -mt-[72px] flex min-h-[640px] items-center justify-center overflow-hidden px-5 pb-16 pt-[72px] md:min-h-[780px] lg:min-h-[860px]">
       {/* ball photo from /public (or admin) behind the title; CSS ball if the file is missing */}
@@ -26,9 +25,7 @@ export default function Hero() {
       <div className="rise relative mx-auto flex w-full max-w-4xl flex-col items-center text-center">
         {(tag || text) && <div className="mb-8 max-w-full">{isInternal(badgeLink) ? <Link to={badgeLink} className={badgeCls}>{badgeInner}</Link> : <a href={badgeLink} target="_blank" rel="noopener noreferrer" className={badgeCls}>{badgeInner}</a>}</div>}
         <h1 className="text-[1.75rem] font-extrabold uppercase leading-[1.1] sm:text-5xl md:text-6xl lg:text-[4.5rem]">
-          {parts.map((p, i) => /^turbo devs$/i.test(p)
-            ? <span key={i} className="block bg-gradient-to-b from-[#c4dbff] to-[#4d93ff] bg-clip-text text-transparent">{p}</span>
-            : <span key={i}>{p.trim()}</span>)}
+          {title}
         </h1>
         <p className="mt-5 max-w-2xl whitespace-pre-line text-sm text-white/85 md:text-lg">{sub}</p>
         <div className="mt-10 flex w-full max-w-md flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">

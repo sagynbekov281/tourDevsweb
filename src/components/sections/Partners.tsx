@@ -76,6 +76,8 @@ export default function Partners() {
   const partners = hasCarousel ? [...content.partner, ...content.partner] : content.partner;
   const cardWidth = !hasCarousel || content.partner.length === 2
     ? 'sm:w-full lg:w-full'
+    : content.partner.length === 3
+      ? 'sm:w-1/3 lg:w-1/3'
     : 'sm:w-[calc(50%-20px)] lg:w-[calc(50%-20px)]';
   return (
     <Section id="partners" title={S('partnersTitle', 'sections.partnersTitle')}>
@@ -104,7 +106,7 @@ export default function Partners() {
             onTouchEnd={() => setPaused(false)}
             onDragStart={event => event.preventDefault()}
             aria-label={S('partnersTitle', 'sections.partnersTitle')}
-            className={`card-row flex gap-4 overflow-x-auto px-1 py-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${hasCarousel ? `cursor-grab select-none ${dragging ? 'cursor-grabbing' : ''}` : 'justify-center'}`}>
+            className={`card-row flex gap-0 overflow-x-auto px-1 py-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${hasCarousel ? `cursor-grab select-none ${dragging ? 'cursor-grabbing' : ''}` : 'justify-center'}`}>
             {partners.map((p, index) => {
               const repeated = hasCarousel && index >= content.partner.length;
               const name = tr(p.name).trim(), logo = safeUrl(p.logo), url = safeUrl(p.url);
@@ -117,7 +119,7 @@ export default function Partners() {
                   onKeyDown={e => { if (!repeated && clickable && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setSel(p); } }}
                   className={`flex min-h-[180px] w-full flex-none flex-col items-center justify-center px-3 py-4 text-center ${cardWidth} ${clickable && !repeated ? 'cursor-pointer' : ''}`}>
                   {p.placeholder && <Badge />}
-                  {logo ? <img src={logo} alt={name} loading="lazy" className={`mx-auto h-36 w-full max-w-[360px] object-contain ${hasText ? 'mb-4' : ''}`} />
+                  {logo ? <img src={logo} alt={name} loading="lazy" className={`mx-auto h-32 w-full max-w-[320px] object-contain ${hasText ? 'mb-4' : ''}`} />
                     : <span aria-hidden className={`text-4xl text-white/30 ${hasText ? 'mb-4' : ''}`}>◇</span>}
                   {name && <b className="text-sm font-medium">{name}</b>}
                   {clickable && <span className="mt-2 text-xs text-ac2">{rel.length} {t('extra.projectsCount')} →</span>}

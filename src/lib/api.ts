@@ -1,6 +1,7 @@
 import type { Content } from '../data/types';
-// Empty VITE_API_URL = "design mode": the site shows built-in content from data/defaults.json and never calls a server.
-export const API = ((import.meta.env.VITE_API_URL as string | undefined) || '').replace(/\/$/, '');
+const DEFAULT_API = import.meta.env.DEV ? '' : 'https://turbodevsback.onrender.com';
+// An explicit VITE_API_URL can point to a different backend; local design mode remains available during development.
+export const API = ((import.meta.env.VITE_API_URL as string | undefined) || DEFAULT_API).replace(/\/$/, '');
 export async function getContent(): Promise<Content> {
   const r = await fetch(`${API}/api/content`, { cache: 'no-store' });
   if (!r.ok) throw new Error('content');

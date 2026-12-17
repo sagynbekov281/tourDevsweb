@@ -27,7 +27,7 @@ function Header() {
     <>
       <header className={`fixed inset-x-0 top-0 z-30 transition-colors ${sc ? 'bg-bg/85 backdrop-blur-md' : 'bg-transparent'}`}>
         <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between px-5">
-          <HomeLink className="rounded-lg border border-white/15 bg-black px-4 py-2.5 font-logo text-sm font-semibold tracking-[.12em]">TURBODEVS</HomeLink>
+          <HomeLink className="rounded-lg border border-white/15 bg-black px-4 py-2.5 text-sm font-semibold">ИП Аманбаев</HomeLink>
           <div className="flex items-center gap-3">
             <nav aria-label="Main" className="hidden items-center gap-6 lg:flex">
               {phone && <a href={tel} className="block py-1 text-[13px] text-white hover:text-ac2">{phone}</a>}

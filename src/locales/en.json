@@ -11,7 +11,7 @@
   "more": "More"
  },
  "hero": {
-  "title": "WELCOME TO TURBO DEVS",
+  "title": "WELCOME TO ИП АМАНБАЕВ",
   "sub": "We build websites and apps for your business",
   "presentation": "View presentation",
   "contact": "Contact us"
@@ -34,6 +34,7 @@
  "common": {
   "all": "View all",
   "allProjects": "All projects",
+  "allPlans": "View all plans",
   "choose": "Choose",
   "empty": "Content coming soon",
   "loading": "Loading…",
@@ -43,7 +44,8 @@
   "back": "Back to home",
   "contactBtn": "Contact",
   "placeholder": "Placeholder",
-  "preview": "Project preview"
+  "preview": "Project preview",
+  "projectSite": "project website"
  },
  "form": {
   "name": "Name",
@@ -65,8 +67,8 @@
   "demo": "Demo mode: the form is not connected to a server yet."
  },
  "seo": {
-  "title": "TURBO DEVS — website and app development",
-  "desc": "TURBO DEVS: mobile apps, online stores, corporate websites, support and SEO."
+  "title": "ИП Аманбаев — website and app development",
+  "desc": "ИП Аманбаев: mobile apps, online stores, corporate websites, support and SEO."
  },
  "privacy": {
   "title": "Privacy policy"

@@ -3,19 +3,20 @@ import { Section, Empty, lines } from '../ui';
 import Icon from '../Icon';
 import Reveal from '../Reveal';
 import { useTx } from '../../hooks/useTx';
-// The middle (featured) tariff is wider and taller than the side ones, like in the design.
-export default function Plans() {
+export default function Plans({ limit }: { limit?: number } = {}) {
   const { t, tr, S, content } = useTx();
+  const plans = limit === undefined ? content.plan : content.plan.slice(0, limit);
+  const hasMore = limit !== undefined && content.plan.length > limit;
   return (
     <Section id="plans" title={S('plansTitle', 'sections.plansTitle')} sub={tr(content.settings.plansSub)}>
       <div className="card-grid mx-auto grid max-w-5xl gap-4 md:grid-cols-[1fr_1.08fr_1fr] md:items-center">
-        {content.plan.length ? content.plan.map((p, i) => {
+        {plans.length ? plans.map((p, i) => {
           const feat = !!p.featured;
           return (
             <Reveal key={p.id} delay={i * 120}>
               <div className={`flex flex-col rounded-3xl border transition-all duration-300 hover:[translate:0_-8px] ${feat
-                ? 'glow-pulse min-h-[420px] border-ac2/30 bg-gradient-to-b from-[#0d1c46] via-[#0a1840] to-[#0a2a78] p-4 sm:p-6 md:min-h-[470px] md:px-8 md:py-9 hover:shadow-[0_20px_60px_rgba(13,99,255,.45)]'
-                : 'min-h-[400px] border-white/5 bg-gradient-to-b from-[#1f2026] to-[#0e0f12] p-4 md:px-7 md:py-8 hover:border-ac2/50 hover:shadow-[0_20px_60px_rgba(13,99,255,.25)]'}`}>
+                ? 'glow-pulse min-h-[380px] border-ac2/30 bg-gradient-to-b from-[#0d1c46] via-[#0a1840] to-[#0a2a78] p-4 sm:p-5 md:min-h-[420px] md:px-6 md:py-7 hover:shadow-[0_20px_60px_rgba(13,99,255,.45)]'
+                : 'min-h-[360px] border-white/5 bg-gradient-to-b from-[#1f2026] to-[#0e0f12] p-4 md:px-6 md:py-6 hover:border-ac2/50 hover:shadow-[0_20px_60px_rgba(13,99,255,.25)]'}`}>
                 <b className="text-center text-sm font-medium" style={{ color: tr(p.accent) || '#4d93ff' }}>{tr(p.name)}</b>
                 <div className={`mt-4 text-center font-extrabold uppercase text-white ${feat ? 'text-2xl' : 'text-xl'}`}>{tr(p.price)}</div>
                 <Link to={`/contacts?plan=${encodeURIComponent(tr(p.name))}`}
@@ -28,6 +29,7 @@ export default function Plans() {
             </Reveal>);
         }) : <Empty />}
       </div>
+      {hasMore && <div className="mt-8 text-center"><Link className="btn-ghost" to="/pricing">{t('common.allPlans')}</Link></div>}
     </Section>
   );
 }

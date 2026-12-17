@@ -35,7 +35,7 @@ export default function Projects({ limit, filterable }: { limit?: number; filter
                 <div className="border-b border-white/5 bg-[#0b1226]">
                   <div className="flex items-center gap-1.5 bg-[#0e1730] px-3 py-2">
                     <span aria-hidden className="h-2 w-2 rounded-full bg-[#ff5f57]" /><span aria-hidden className="h-2 w-2 rounded-full bg-[#febc2e]" /><span aria-hidden className="h-2 w-2 rounded-full bg-[#28c840]" />
-                    <span className="ml-2 min-w-0 flex-1 truncate rounded bg-black/30 px-2 py-0.5 text-[10px] text-white/40">{host(url) || 'turbodevs.io'}</span>
+                    <span className="ml-2 min-w-0 flex-1 truncate rounded bg-black/30 px-2 py-0.5 text-[10px] text-white/40">{host(url) || t('common.projectSite')}</span>
                   </div>
                   <div className="relative aspect-[16/9] overflow-hidden sm:aspect-[16/10]">
                     {safeUrl(p.image)

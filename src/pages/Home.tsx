@@ -13,5 +13,5 @@ import ContactBlock from '../components/sections/ContactBlock';
 // Order follows the mockup + TZ: hero → services → about → projects → why → stages → partners → plans → reviews → stack → FAQ → CTA → contacts.
 // Projects / partners / reviews / FAQ are hidden when the backend has no published records (placeholders show only in design mode).
 export default function Home() {
-  return (<><Hero /><Services /><About /><Projects limit={3} /><Why /><Stages /><Partners /><Plans /><Reviews /><Tools /><Faq /><ContactBlock /></>);
+  return (<><Hero /><Services /><About /><Projects limit={3} /><Why /><Stages /><Partners /><Plans limit={3} /><Reviews /><Tools /><Faq /><ContactBlock /></>);
 }

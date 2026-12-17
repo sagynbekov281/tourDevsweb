@@ -12,6 +12,7 @@ import {
   FaHeadset,
   FaMagnifyingGlassChart,
   FaMobileScreenButton,
+  FaServer,
   FaStore,
   FaVideo,
   FaWindows
@@ -45,6 +46,7 @@ const SERVICE_IMAGES_BY_TITLE: Record<string, string> = {
   'Корпоративный Вебсайт': SERVICE_IMAGES[1],
   'Интернет-Магазин': SERVICE_IMAGES[2],
   'Техническая Поддержка': SERVICE_IMAGES[3],
+  'Серверы и хостинг': SERVICE_IMAGES[7],
   'SEO-Оптимизация': SERVICE_IMAGES[4],
   '1С и автоматизация бизнеса': SERVICE_IMAGES[5],
   'Онлайн-ККМ и NewCas': SERVICE_IMAGES[6],
@@ -67,6 +69,7 @@ const SERVICE_ICONS: Record<string, IconType> = {
   surveillance: FaVideo,
   access: FaDoorClosed,
   equipment: FaBarcode,
+  server: FaServer,
   cart: FaStore,
   support: FaHeadset,
   building2: FaDiagramProject,
@@ -80,6 +83,7 @@ const SERVICE_ICON_BY_TITLE: Record<string, IconType> = {
   'Landing Page / Сайт-Визитка': FaGlobe,
   'Корпоративный Вебсайт': FaGlobe,
   'Интернет-Магазин': FaStore,
+  'Серверы и хостинг': FaServer,
   'Техническая Поддержка': FaHeadset,
   'SEO-Оптимизация': FaMagnifyingGlassChart,
   '1С и автоматизация бизнеса': FaDiagramProject,
@@ -94,6 +98,7 @@ const SERVICE_ICON_ORDER = [
   FaMobileScreenButton,
   FaGlobe,
   FaStore,
+  FaServer,
   FaHeadset,
   FaMagnifyingGlassChart,
   FaDiagramProject,
@@ -147,7 +152,7 @@ export default function Services({ detailed }: { detailed?: boolean }) {
             const blue = i % 2 === 0, clickable = rel(s).length > 0;
             const ServiceGlyph = serviceIconFor(tr(s.title), s.icon, i);
             return (
-              <Reveal key={s.id} delay={i * 90} className="lg:[&:nth-child(3n+2)]:-translate-y-6">
+              <Reveal key={s.id} delay={i * 90} className={`lg:[&:nth-child(3n+2)]:-translate-y-6 ${content.service.length % 3 === 1 && i === content.service.length - 1 ? 'sm:col-span-2 sm:mx-auto sm:w-1/2 lg:col-span-1 lg:col-start-2 lg:w-full' : ''}`}>
                 <div role={clickable ? 'button' : undefined} tabIndex={clickable ? 0 : undefined} aria-label={clickable ? `${t('project.related')}: ${tr(s.title)}` : undefined}
                   onClick={() => clickable && setSel(s)} onKeyDown={e => { if (clickable && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setSel(s); } }}
                   className={`group service-card h-full transition-all duration-300 hover:[translate:0_-6px] ${clickable ? 'cursor-pointer' : ''} ${blue ? 'card-blue' : 'card-dark hover:border-ac/60'}`}>

@@ -39,12 +39,12 @@ export default function ContactBlock({ showTitle }: { showTitle?: boolean }) {
           <Reveal from="left" className="h-full">
             <div className="flex h-full flex-col justify-between gap-10 pt-2">
               <div>
-                <HomeLink className="font-logo text-xl font-semibold tracking-[.12em]">TURBODEVS</HomeLink>
-                <p className="mt-4 max-w-[20rem] text-[13px] leading-snug text-white">{tr(s.contactAbout) || 'TurboDevs — креативная IT-команда, которая усиливает ваш бизнес с помощью передовых технологий.'}</p>
+                <HomeLink className="text-xl font-semibold">ИП Аманбаев</HomeLink>
+                <p className="mt-4 max-w-[20rem] text-[13px] leading-snug text-white">{tr(s.contactAbout) || 'ИП Аманбаев — команда, которая усиливает ваш бизнес с помощью передовых технологий.'}</p>
               </div>
               <div className="space-y-4">
-                {rows.map(([type, label, url]) => { const h = href(type, label, url); const inner = <><Ring name={type} />{label}</>;
-                  return h ? <a key={label} className={line} href={h} target="_blank" rel="noopener noreferrer">{inner}</a> : <div key={label} className={line}>{inner}</div>; })}
+                {rows.map(([type, label, url], index) => { const key = `${type}-${label}-${url}-${index}`; const h = href(type, label, url); const inner = <><Ring name={type} />{label}</>;
+                  return h ? <a key={key} className={line} href={h} target="_blank" rel="noopener noreferrer">{inner}</a> : <div key={key} className={line}>{inner}</div>; })}
                 <a className={line} href={whatsapp} target="_blank" rel="noopener noreferrer"><Ring name="whatsapp" />{phone}</a>
               </div>
             </div>
