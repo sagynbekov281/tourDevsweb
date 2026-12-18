@@ -31,7 +31,7 @@ export default function Why({ detailed }: { detailed?: boolean }) {
       <div className="card-grid mt-5 grid gap-5 md:grid-cols-3">
         {content.callout.map((c, i) => (
           <Reveal key={c.id} delay={i * 100} className="h-full">
-            <div className="h-full rounded-2xl border border-ac/30 bg-gradient-to-br from-[#0f2a66] to-[#070a14] p-5 sm:p-6"><b className="text-lg">{tr(c.title)}</b><p className="mt-2 text-sm text-white/70">{tr(c.text)}</p></div>
+            <div className="why-callout h-full rounded-2xl border border-ac/30 bg-gradient-to-br from-[#0f2a66] to-[#070a14] p-5 sm:p-6"><b className="text-lg">{tr(c.title)}</b><p className="mt-2 text-sm text-white/70">{tr(c.text)}</p></div>
           </Reveal>))}
       </div>
     </Section>

@@ -40,7 +40,10 @@ export default function Projects({ limit, filterable }: { limit?: number; filter
                   <div className="relative aspect-[16/9] overflow-hidden sm:aspect-[16/10]">
                     {safeUrl(p.image)
                       ? <img src={safeUrl(p.image)} alt={tr(p.title)} loading="lazy" decoding="async" className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105" />
-                      : <div className="grid h-full place-items-center bg-gradient-to-br from-[#10204a] to-[#05070d] text-xs text-white/30">{t('common.preview')}</div>}
+                      : <div className="relative h-full overflow-hidden bg-[linear-gradient(135deg,#dceaff,#f7faff)]">
+                          <img src="/laptop.png" alt="" loading="lazy" className="absolute bottom-[-8%] left-1/2 h-[88%] w-[88%] -translate-x-1/2 object-contain" />
+                          <div aria-hidden className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#eef4fb] to-transparent" />
+                        </div>}
                     <div className="absolute inset-0 grid place-items-center bg-black/45 opacity-0 transition-opacity duration-300 group-hover:opacity-100"><span className="rounded-full bg-ac px-4 py-2 text-sm">{lang === 'en' ? 'View project' : 'Смотреть проект'}</span></div>
                     {p.placeholder && <Badge />}
                   </div>

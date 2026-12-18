@@ -5,10 +5,12 @@ import { API, getContent } from '../lib/api';
 const base: Content = { ...emptyContent, ...(defaults as unknown as Partial<Content>), partner: [], review: [] };
 const CONTACT_UPDATES = [
   ['phone', '+996 555 922 522', 'phone'],
+  ['phone', '0555 059 303', 'phone'],
   ['address', 'Город Бишкек, Улица Красная, 8 а/б', 'address'],
   ['hours', '10:00-20:00', 'hours'],
   ['socials', 'instagram|@turbodevs.io|\ntelegram|@altynbekovz|', 'socials'],
-  ['socials', 'instagram|@ihsan_it_academy|https://www.instagram.com/ihsan_it_academy/', 'socials']
+  ['socials', 'instagram|@ihsan_it_academy|https://www.instagram.com/ihsan_it_academy/', 'socials'],
+  ['socials', 'instagram|@ihsan_it_academy|https://www.instagram.com/ihsan_it_academy/\ntelegram|@ihsan_it_academy|', 'socials']
 ] as const;
 const mergeSettings = (settings: Record<string, any> = {}) => {
   const merged = { ...base.settings, ...settings };

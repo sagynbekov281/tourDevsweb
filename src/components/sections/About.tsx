@@ -20,7 +20,7 @@ export default function About() {
             <Pic srcs={['/ofice.png', safeUrl(s.aboutImage), ...IMAGES.about]} alt="ИП Аманбаев" className="absolute inset-0 h-full w-full object-cover"
               fallback={<div className="absolute inset-0 bg-gradient-to-br from-[#10204a] to-[#05070d]" />} />
             <div className="absolute inset-x-0 bottom-0 flex bg-gradient-to-t from-black/50 to-transparent p-4 pt-16">
-              <Link to="/contacts" className="inline-flex min-h-[40px] items-center rounded-xl border border-ac bg-black/60 px-7 text-sm text-white hover:bg-ac/20">{t('common.contactBtn')}</Link>
+              <Link to="/contacts" className="about-contact-link inline-flex min-h-[40px] items-center rounded-xl border border-ac bg-black/60 px-7 text-sm text-white hover:bg-ac/20">{t('common.contactBtn')}</Link>
             </div>
           </div>
         </Reveal>

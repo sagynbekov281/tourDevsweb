@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="90 100 720 510" fill="none">
+  <defs>
+    <radialGradient id="aura" cx="52%" cy="50%" r="60%">
+      <stop stop-color="#258BFF" stop-opacity=".3"/>
+      <stop offset=".65" stop-color="#397BFF" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#397BFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bar-fill" x1="190" y1="140" x2="690" y2="190" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#92ECFF"/>
+      <stop offset=".3" stop-color="#248FFF"/>
+      <stop offset=".72" stop-color="#0758EE"/>
+      <stop offset="1" stop-color="#113BB5"/>
+    </linearGradient>
+    <linearGradient id="mark-fill" x1="300" y1="260" x2="574" y2="570" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DDFBFF"/>
+      <stop offset=".18" stop-color="#54C5FF"/>
+      <stop offset=".46" stop-color="#1479FF"/>
+      <stop offset=".77" stop-color="#0752E2"/>
+      <stop offset="1" stop-color="#092D9A"/>
+    </linearGradient>
+    <linearGradient id="mark-facet" x1="345" y1="300" x2="430" y2="570" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A8F0FF" stop-opacity=".92"/>
+      <stop offset=".5" stop-color="#46AFFF" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#0D58DA" stop-opacity=".12"/>
+    </linearGradient>
+    <linearGradient id="side-facet" x1="525" y1="280" x2="392" y2="565" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#80E7FF"/>
+      <stop offset=".42" stop-color="#216EF0"/>
+      <stop offset="1" stop-color="#062C96"/>
+    </linearGradient>
+    <filter id="glow" x="100" y="100" width="700" height="510" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="32"/>
+    </filter>
+    <filter id="shadow" x="170" y="120" width="570" height="510" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <path id="mark-shape" d="M414 247H625L578 301H504L389 570H239L337 337C356 286 383 247 414 247Z"/>
+    <clipPath id="mark-clip">
+      <use href="#mark-shape"/>
+    </clipPath>
+  </defs>
+  <style>
+    .symbol {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: symbol-float 8s ease-in-out infinite;
+    }
+    .orbit-glow { animation: orbit-breathe 5s ease-in-out infinite; }
+    .orbit-flow { stroke-dasharray: 12 16; animation: orbit-dash 14s linear infinite; }
+    .orbit-shine { stroke-dasharray: 76 1500; animation: orbit-dash 6s linear infinite; }
+    .bar-glint { stroke-dasharray: 76 520; animation: glint-pass 5s ease-in-out infinite; }
+    @keyframes symbol-float {
+      0%, 100% { transform: translateY(0) rotate(-.4deg); }
+      50% { transform: translateY(-12px) rotate(.4deg); }
+    }
+    @keyframes orbit-breathe {
+      0%, 100% { opacity: .25; }
+      50% { opacity: .7; }
+    }
+    @keyframes orbit-dash { to { stroke-dashoffset: -1120; } }
+    @keyframes glint-pass {
+      0%, 15% { stroke-dashoffset: 560; }
+      75%, 100% { stroke-dashoffset: -120; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .symbol, .orbit-glow, .orbit-flow, .orbit-shine, .bar-glint { animation: none; }
+    }
+  </style>
+
+  <ellipse cx="450" cy="382" rx="340" ry="150" transform="rotate(-16 450 382)" fill="url(#aura)" filter="url(#glow)"/>
+  <ellipse class="orbit-glow" cx="450" cy="382" rx="340" ry="150" transform="rotate(-16 450 382)" stroke="#63B8FF" stroke-opacity=".68" stroke-width="2"/>
+  <ellipse class="orbit-flow" cx="450" cy="382" rx="340" ry="150" transform="rotate(-16 450 382)" stroke="#B9EAFF" stroke-opacity=".72" stroke-width="2"/>
+  <ellipse class="orbit-shine" cx="450" cy="382" rx="340" ry="150" transform="rotate(-16 450 382)" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="3"/>
+
+  <g class="symbol">
+    <path d="M205 145H700L670 207H175Z" fill="#073FBF" opacity=".24" filter="url(#shadow)"/>
+    <path d="M214 130H700L671 194H185Z" fill="url(#bar-fill)" stroke="#D8F9FF" stroke-opacity=".8" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M220 137H690" class="bar-glint" stroke="#FFFFFF" stroke-opacity=".9" stroke-width="5" stroke-linecap="round"/>
+    <path d="M239 151H668L649 182H222Z" fill="#66D4FF" fill-opacity=".18"/>
+
+    <use href="#mark-shape" transform="translate(18 18)" fill="#062B98" fill-opacity=".52"/>
+    <use href="#mark-shape" fill="url(#mark-fill)" stroke="#D8F9FF" stroke-opacity=".82" stroke-width="3" stroke-linejoin="round"/>
+    <g clip-path="url(#mark-clip)">
+      <path d="M414 247H625L578 301H504L389 570H239L337 337C356 286 383 247 414 247Z" fill="url(#mark-fill)"/>
+      <path d="M414 247C383 247 356 286 337 337L239 570H328L438 301H504L535 247Z" fill="url(#mark-facet)"/>
+      <path d="M504 301H578L389 570H328Z" fill="url(#side-facet)" fill-opacity=".9"/>
+      <path d="M414 247H625L578 301H504Z" fill="#9DEEFF" fill-opacity=".72"/>
+      <path d="M414 247 504 301 389 570M578 301 504 301M337 337 438 301" stroke="#E7FCFF" stroke-opacity=".7" stroke-width="3"/>
+      <path d="M431 259H589" stroke="#FFFFFF" stroke-opacity=".92" stroke-width="6" stroke-linecap="round"/>
+      <path d="M351 354 284 532" stroke="#D7F9FF" stroke-opacity=".74" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <use href="#mark-shape" fill="none" stroke="#D8F9FF" stroke-opacity=".68" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+</svg>

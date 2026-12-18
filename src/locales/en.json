@@ -10,30 +10,57 @@
   "menu": "Menu",
   "more": "More"
  },
+ "theme": {
+  "switchToDark": "Switch to dark theme",
+  "switchToLight": "Switch to light theme"
+ },
  "hero": {
-  "title": "WELCOME TO ИП АМАНБАЕВ",
-  "sub": "We build websites and apps for your business",
+  "title": "Digital products that help your business grow",
+  "sub": "We build websites, apps, and IT systems tailored to your business needs.",
   "presentation": "View presentation",
   "contact": "Contact us"
  },
  "sections": {
-  "servicesTitle": "OUR SERVICES",
+  "servicesTitle": "What we offer",
   "aboutTitle": "ABOUT US",
   "projectsTitle": "PROJECTS",
+  "solutionsTitle": "Real solutions for real challenges",
+  "solutionsIntro": "We understand your business challenges and build digital solutions that make work more effective.",
   "whyTitle": "WHY US?",
   "stagesTitle": "HOW WE WORK",
   "partnersTitle": "OUR PARTNERS",
   "plansTitle": "PRICING PLANS",
   "reviewsTitle": "CLIENT REVIEWS",
-  "toolsTitle": "TOOLS",
+  "toolsTitle": "Technology behind every solution",
   "faqTitle": "FAQ",
   "ctaTitle": "LET'S DISCUSS YOUR PROJECT",
   "ctaButton": "Send a request",
   "contactTitle": "CONTACT US"
  },
+ "solutions": {
+  "problemLabel": "THE CHALLENGE",
+  "answerLabel": "OUR SOLUTION",
+  "leads": {
+   "title": "Leads get missed",
+   "problem": "Customers reach out through different channels, and replies are delayed.",
+   "answer": "We build a website with a clear contact form and bring inquiries into one place."
+  },
+  "sales": {
+   "title": "Sales are handled manually",
+   "problem": "Orders, stock, and payments are tracked across spreadsheets and chats.",
+   "answer": "We set up an online store and automate your sales workflow."
+  },
+  "infrastructure": {
+   "title": "IT systems slow you down",
+   "problem": "Equipment, access, and support are managed separately.",
+   "answer": "We plan and set up your infrastructure, CCTV, and ongoing IT support."
+  },
+  "cta": "Discuss your challenge"
+ },
  "common": {
   "all": "View all",
   "allProjects": "All projects",
+  "allServices": "All services",
   "allPlans": "View all plans",
   "choose": "Choose",
   "empty": "Content coming soon",

@@ -42,7 +42,7 @@ export default function Stages() {
         </Reveal>
         <Reveal from="right" className="min-w-0">
           <div className="card relative overflow-hidden !p-4 sm:!p-6 md:!p-9">
-            <span aria-hidden className="pointer-events-none absolute -right-2 -top-6 select-none text-[9rem] font-extrabold italic leading-none text-white/[0.04]">{k + 1}</span>
+            <span aria-hidden className="stage-watermark pointer-events-none absolute right-4 top-3 select-none text-[9rem] font-extrabold italic leading-none text-white/[0.04]">{k + 1}</span>
             <div key={k} className="rise relative">
               <p className="text-xs uppercase tracking-widest text-ac2">{t('stages.step')} {k + 1} {t('stages.of')} {n}</p>
               <h3 className="mt-2 text-xl font-bold sm:text-2xl md:text-3xl">{tr(cur.title)}</h3>

@@ -7,7 +7,7 @@ import { useTx } from '../../hooks/useTx';
 import { safeUrl } from '../../lib/api';
 import HomeLink from '../HomeLink';
 // socials format, one per line: type|label|url   (type: instagram | telegram | whatsapp | link). Empty url is built from the @handle.
-const DEFAULT_SOCIALS = 'instagram|@ihsan_it_academy|https://www.instagram.com/ihsan_it_academy/\ntelegram|@ihsan_it_academy|';
+const DEFAULT_SOCIALS = 'instagram|@omurbek_amanbaev|https://www.instagram.com/omurbek_amanbaev/\ntelegram|@omurbek_amanbaev|https://t.me/omurbek_amanbaev';
 const parse = (v: unknown) => String(v || '').split('\n').map(l => l.split('|').map(x => x.trim())).filter(r => r[0] && r[1]);
 const whatsappUrl = (value: string) => {
   const digits = value.replace(/\D/g, '');
@@ -27,9 +27,9 @@ export default function ContactBlock({ showTitle }: { showTitle?: boolean }) {
   const { tr, S, content } = useTx();
   const s = content.settings;
   const parsed = parse(s.socials), rows = parsed.length ? parsed : parse(DEFAULT_SOCIALS);   // icons always show, even if the saved settings are empty
-  const phone = String(s.phone || '0555 059 303');
+  const phone = String(s.phone || '0706040305');
   const whatsapp = whatsappUrl(phone);
-  const line = 'flex items-center gap-4 text-sm text-white hover:text-ac2';
+  const line = 'contact-link flex items-center gap-4 text-sm text-white hover:text-ac2';
   return (
     <section id="contact" className="rise py-14 md:py-20">
       <div className="mx-auto max-w-6xl px-6 md:px-8">
@@ -37,12 +37,12 @@ export default function ContactBlock({ showTitle }: { showTitle?: boolean }) {
         <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:items-stretch">
           {/* left (slides in from the left): logo + text at the top, round social icons at the bottom */}
           <Reveal from="left" className="h-full">
-            <div className="flex h-full flex-col justify-between gap-10 pt-2">
+            <div className="contact-intro flex h-full flex-col justify-between gap-10 pt-2">
               <div>
-                <HomeLink className="text-xl font-semibold">ИП Аманбаев</HomeLink>
-                <p className="mt-4 max-w-[20rem] text-[13px] leading-snug text-white">{tr(s.contactAbout) || 'ИП Аманбаев — команда, которая усиливает ваш бизнес с помощью передовых технологий.'}</p>
+                <HomeLink className="contact-brand text-xl font-semibold">ИП Аманбаев</HomeLink>
+                <p className="contact-description mt-4 max-w-[20rem] text-[13px] leading-snug text-white">{tr(s.contactAbout) || 'ИП Аманбаев — команда, которая усиливает ваш бизнес с помощью передовых технологий.'}</p>
               </div>
-              <div className="space-y-4">
+              <div className="contact-socials space-y-4">
                 {rows.map(([type, label, url], index) => { const key = `${type}-${label}-${url}-${index}`; const h = href(type, label, url); const inner = <><Ring name={type} />{label}</>;
                   return h ? <a key={key} className={line} href={h} target="_blank" rel="noopener noreferrer">{inner}</a> : <div key={key} className={line}>{inner}</div>; })}
                 <a className={line} href={whatsapp} target="_blank" rel="noopener noreferrer"><Ring name="whatsapp" />{phone}</a>
