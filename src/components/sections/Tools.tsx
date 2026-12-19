@@ -26,8 +26,6 @@ function Laptop() {
       <div className="tilt">
         <div className="aspect-[16/10] overflow-hidden rounded-t-2xl border-[6px] border-[#2b2f38] bg-gradient-to-br from-[#0a1a3a] to-[#050912] p-[5%] shadow-[0_0_50px_rgba(13,99,255,.4)]">
           <div className="mb-[4%] flex gap-[3%]">{[18, 12, 14, 10, 16].map((w, i) => <span key={i} className="h-[3px] rounded bg-white/25" style={{ width: `${w}%` }} />)}</div>
-          <div className="code-line mb-[1%] font-extrabold leading-tight text-white" style={{ ['--w' as any]: '100%', fontSize: 'clamp(9px,2.6vw,17px)' }}>Добро пожаловать в</div>
-          <div className="code-line mb-[5%] font-extrabold leading-tight text-[#4d93ff]" style={{ ['--w' as any]: '100%', fontSize: 'clamp(9px,2.6vw,17px)', animationDelay: '.5s' }}>ИП Аманбаев</div>
           <div className="space-y-[3.5%]">
             {lines.map(([w, cols], i) => (
               <div key={i} className="code-line h-[5px] sm:h-[7px]" style={{ ['--w' as any]: `${w}%`, animationDelay: `${1 + i * 0.5}s` }}>
@@ -57,7 +55,7 @@ export default function Tools() {
         <div aria-hidden className="glow-pulse absolute left-[45%] top-1/2 h-[50%] w-[50%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-b from-[#1f64ff] to-[#0a2c86]" />
         {/* laptop: ~62% of the box, as big as in the design */}
         <div className="absolute left-1/2 top-[52%] w-[62%] -translate-x-1/2 -translate-y-1/2">
-          <Pic srcs={['/laptop.png', laptopImg]} alt="" className="floaty w-full" fallback={<Laptop />} />
+          <Pic srcs={['/laptop-code.png', laptopImg]} alt="" className="floaty w-full" fallback={<Laptop />} />
         </div>
         {/* the ring turns slowly; every icon turns back by the same angle so it stays upright; orange dots ride on the ring between icons */}
         <div className="orbit absolute inset-0">

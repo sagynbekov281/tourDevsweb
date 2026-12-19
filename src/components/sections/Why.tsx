@@ -22,9 +22,9 @@ export default function Why({ detailed }: { detailed?: boolean }) {
       <div className="card-grid grid gap-5 md:grid-cols-2">
         {content.why.map((w, i) => (
           <Reveal key={w.id} delay={i * 80} className="h-full">
-            <div className="card group flex h-full items-start gap-4 !p-4 sm:gap-5 sm:!p-7">
-              <span className="grid h-12 w-12 flex-none place-items-center rounded-2xl bg-ac/15 text-ac2 transition group-hover:bg-ac group-hover:text-white sm:h-14 sm:w-14"><Icon name={w.icon || 'check'} className="h-6 w-6 sm:h-7 sm:w-7" /></span>
-              <div><span className="text-xs font-bold text-white/30">0{i + 1}</span><b className="block text-lg italic sm:text-xl">{tr(w.title)}</b><p className="mt-1 text-sm text-white/65">{tr(w.text)}</p></div>
+            <div className="card why-detail-card group flex h-full items-start gap-4 !p-4 sm:gap-5 sm:!p-7">
+              <span className="why-detail-icon grid h-12 w-12 flex-none place-items-center rounded-2xl bg-ac/15 text-ac2 transition group-hover:bg-ac group-hover:text-white sm:h-14 sm:w-14"><Icon name={w.icon || 'check'} className="h-6 w-6 sm:h-7 sm:w-7" /></span>
+              <div><span className="why-detail-index text-xs font-bold">0{i + 1}</span><b className="block text-lg italic sm:text-xl">{tr(w.title)}</b><p className="mt-1 text-sm text-white/65">{tr(w.text)}</p></div>
             </div>
           </Reveal>))}
       </div>

@@ -122,18 +122,18 @@ export default function Services({ detailed }: { detailed?: boolean }) {
   return (
     <Section id="services" title={detailed ? undefined : S('servicesTitle', 'sections.servicesTitle')}>
       {detailed ? (
-        <div className="card-grid grid items-start gap-5 md:grid-cols-2">
+        <div className="card-grid service-detail-grid grid items-stretch gap-5 md:grid-cols-2">
           {services.length ? services.map((s, i) => {
             const cnt = rel(s).length, feats = lines(tr(s.features));
             const ServiceGlyph = serviceIconFor(tr(s.title), s.icon, i);
             return (
-              <Reveal key={s.id} delay={i * 80}>
-                <div className="card service-detail-card flex flex-col">
+              <Reveal key={s.id} delay={i * 80} className="h-full">
+                <div className="card service-detail-card flex h-full flex-col">
                   <div className="service-card-image relative h-44 overflow-hidden bg-black/20">
                     <Pic srcs={imageFor(s, i)} alt={tr(s.title)} className="h-full w-full object-cover" />
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/10" />
                   </div>
-                  <div className="service-card-content flex flex-col">
+                  <div className="service-card-content flex flex-1 flex-col">
                     <div className="flex items-start gap-4">
                       <span className="grid h-12 w-12 flex-none place-items-center rounded-xl bg-ac text-white"><ServiceGlyph className="h-6 w-6" aria-hidden="true" /></span>
                       <div><b className="text-xl">{tr(s.title)}</b><p className="mt-1 text-[15px] text-white/65">{tr(s.text)}</p></div>

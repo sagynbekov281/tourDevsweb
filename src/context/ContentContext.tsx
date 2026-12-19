@@ -3,6 +3,9 @@ import { emptyContent, type Content } from '../data/types';
 import defaults from '../data/defaults.json';
 import { API, getContent } from '../lib/api';
 const base: Content = { ...emptyContent, ...(defaults as unknown as Partial<Content>), partner: [], review: [] };
+const DEFAULT_SERVICES_BY_TITLE = new Map(
+  base.service.map(service => [String(service.title || '').trim().toLowerCase(), service] as const)
+);
 const CONTACT_UPDATES = [
   ['phone', '+996 555 922 522', 'phone'],
   ['phone', '0555 059 303', 'phone'],
@@ -38,6 +41,16 @@ export function ContentProvider({ children }: { children: ReactNode }) {
         const c = await getContent();
         if (disposed || currentRevision !== revision) return;
         const merged: Content = { ...base, ...c, settings: mergeSettings(c.settings) };
+        merged.service = merged.service.map(service => {
+          const fallback = DEFAULT_SERVICES_BY_TITLE.get(String(service.title || '').trim().toLowerCase());
+          if (!fallback) return service;
+          return {
+            ...fallback,
+            ...service,
+            text: service.text || fallback.text,
+            features: service.features || fallback.features
+          };
+        });
         OPTIONAL.forEach(k => {
           const records = c[k] || [];
           if (HIDE_EMPTY_PLACEHOLDERS.includes(k)) merged[k] = records.filter(record => !record.placeholder);
