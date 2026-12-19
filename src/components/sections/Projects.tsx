@@ -12,7 +12,7 @@ const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./,
 // Home: first `limit` projects + link to the page. Projects page (`filterable`): chips by service (direction).
 // Card = browser window with the screenshot + tags, result, short text and stack, so the client sees what it looks like at a glance.
 export default function Projects({ limit, filterable }: { limit?: number; filterable?: boolean }) {
-  const { t, tr, lang, S, content } = useTx();
+  const { t, tr, S, content } = useTx();
   const [sel, setSel] = useState<Item | null>(null);
   const [f, setF] = useState('');                       // '' = all; otherwise a service title
   const x = (p: Item, k: string) => tr((p as any)[k]) || '';
@@ -44,7 +44,7 @@ export default function Projects({ limit, filterable }: { limit?: number; filter
                           <img src="/laptop.png" alt="" loading="lazy" className="absolute bottom-[-8%] left-1/2 h-[88%] w-[88%] -translate-x-1/2 object-contain" />
                           <div aria-hidden className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#eef4fb] to-transparent" />
                         </div>}
-                    <div className="absolute inset-0 grid place-items-center bg-black/45 opacity-0 transition-opacity duration-300 group-hover:opacity-100"><span className="rounded-full bg-ac px-4 py-2 text-sm">{lang === 'en' ? 'View project' : 'Смотреть проект'}</span></div>
+                    <div className="absolute inset-0 grid place-items-center bg-black/45 opacity-0 transition-opacity duration-300 group-hover:opacity-100"><span className="rounded-full bg-ac px-4 py-2 text-sm">{t('project.viewProject')}</span></div>
                     {p.placeholder && <Badge />}
                   </div>
                 </div>

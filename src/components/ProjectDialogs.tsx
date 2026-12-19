@@ -12,8 +12,7 @@ const lines = (s: string) => s.split('\n').map(x => x.trim()).filter(Boolean);
 // ONE project: gallery (swipe / arrows / thumbnails), key facts, task → solution → result, stack,
 // and a footer that leads the client to "discuss a project like this" (the form gets the project name).
 export function ProjectDetail({ p, onClose }: { p: Item; onClose: () => void }) {
-  const { t, tr, lang } = useTx();
-  const L = (ru: string, en: string) => (lang === 'en' ? en : ru);
+  const { t, tr } = useTx();
   const x = (k: string) => tr((p as any)[k]) || '';
   const title = tr(p.title), url = safeUrl(p.url);
   const pics = [safeUrl(p.image), ...lines(String((p as any).gallery || '')).map(u => safeUrl(u))].filter(Boolean) as string[];
@@ -24,7 +23,7 @@ export function ProjectDetail({ p, onClose }: { p: Item; onClose: () => void }) 
     window.addEventListener('keydown', k);
     return () => window.removeEventListener('keydown', k);
   }, [pics.length]);   // eslint-disable-line
-  const facts = ([[L('Направление', 'Direction'), x('service').split(',')[0].trim()], [L('Заказчик', 'Client'), x('partner')], [L('Год', 'Year'), x('year')], [L('Срок', 'Duration'), x('duration')]] as [string, string][]).filter(([, v]) => v);
+  const facts = ([[t('project.direction'), x('service').split(',')[0].trim()], [t('project.client'), x('partner')], [t('project.year'), x('year')], [t('project.duration'), x('duration')]] as [string, string][]).filter(([, v]) => v);
   const blocks = ([[t('project.task'), lines(x('task'))], [t('project.solution'), lines(x('solution'))]] as [string, string[]][]).filter(([, v]) => v.length);
   const tech = x('tech').split(',').map(s => s.trim()).filter(Boolean), result = x('result');
   const round = 'absolute top-1/2 z-20 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-black/55 text-white backdrop-blur hover:bg-ac';
@@ -60,18 +59,18 @@ export function ProjectDetail({ p, onClose }: { p: Item; onClose: () => void }) 
             <b className="text-xs uppercase tracking-widest text-white/45">{h}</b>
             <ul className="mt-3 grid gap-2.5">{items.map((s, k) => <li key={k} className="flex items-start gap-3 text-sm text-white/85"><Icon name="check" className="mt-0.5 h-4 w-4 flex-none text-ac2" /><span>{s}</span></li>)}</ul>
           </div>))}</div>}
-        {result && <div className="mt-5 rounded-2xl border border-ac/40 bg-ac/10 p-4"><small className="text-[11px] uppercase tracking-widest text-ac2">{L('Результат', 'Result')}</small><p className="mt-1 text-lg font-semibold">{result}</p></div>}
+        {result && <div className="mt-5 rounded-2xl border border-ac/40 bg-ac/10 p-4"><small className="text-[11px] uppercase tracking-widest text-ac2">{t('project.result')}</small><p className="mt-1 text-lg font-semibold">{result}</p></div>}
         {tech.length > 0 && <div className="mt-6"><b className="text-xs uppercase tracking-widest text-white/45">{t('project.tech')}</b><div className="mt-3 flex flex-wrap gap-2">{tech.map(s => <span key={s} className="rounded-full border border-ac/30 bg-ac/10 px-3.5 py-1.5 text-sm text-ac2">{s}</span>)}</div></div>}
       </div>
 
       <div className="flex flex-none flex-col gap-3 border-t border-white/10 bg-[#0a1226] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7 sm:py-5">
         <div className="min-w-0">
-          <b className="block">{L('Нужен похожий проект?', 'Need a similar project?')}</b>
-          <small className="text-white/50">{L('Оценим сроки и стоимость бесплатно', 'We will estimate time and cost for free')}</small>
+          <b className="block">{t('project.needSimilar')}</b>
+          <small className="text-white/50">{t('project.estimate')}</small>
         </div>
         <div className="flex flex-wrap gap-2.5">
-          {url && <a className="btn-ghost flex-1 gap-2 px-5 sm:flex-none" href={url} target="_blank" rel="noopener noreferrer">{L('Открыть сайт', 'Open site')}<Icon name="arrowRight" className="h-4 w-4 -rotate-45" /></a>}
-          <Link className="btn flex-1 gap-2 px-6 sm:flex-none" to={`/contacts?plan=${encodeURIComponent((lang === 'en' ? 'Project: ' : 'Проект: ') + title)}`} onClick={onClose}>{L('Обсудить проект', 'Discuss a project')}<Icon name="arrowRight" className="h-4 w-4" /></Link>
+          {url && <a className="btn-ghost flex-1 gap-2 px-5 sm:flex-none" href={url} target="_blank" rel="noopener noreferrer">{t('project.openSite')}<Icon name="arrowRight" className="h-4 w-4 -rotate-45" /></a>}
+          <Link className="btn flex-1 gap-2 px-6 sm:flex-none" to={`/contacts?plan=${encodeURIComponent(`${t('project.projectPrefix')}: ${title}`)}`} onClick={onClose}>{t('project.discuss')}<Icon name="arrowRight" className="h-4 w-4" /></Link>
         </div>
       </div>
     </Modal>

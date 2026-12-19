@@ -1,11 +1,12 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { emptyContent, type Content } from '../data/types';
 import defaults from '../data/defaults.json';
-import { API, getContent } from '../lib/api';
+import { API, API_ENABLED, getContent } from '../lib/api';
 const base: Content = { ...emptyContent, ...(defaults as unknown as Partial<Content>), partner: [], review: [] };
 const DEFAULT_SERVICES_BY_TITLE = new Map(
   base.service.map(service => [String(service.title || '').trim().toLowerCase(), service] as const)
 );
+const INSTAGRAM_URL = 'https://www.instagram.com/omurbek_amanbaev.ai?gwpx=bDlma2xpMzE3anJr';
 const CONTACT_UPDATES = [
   ['phone', '+996 555 922 522', 'phone'],
   ['phone', '0555 059 303', 'phone'],
@@ -21,6 +22,11 @@ const mergeSettings = (settings: Record<string, any> = {}) => {
   CONTACT_UPDATES.forEach(([key, legacy, fallback]) => {
     if (merged[key] === legacy) merged[key] = base.settings[fallback];
   });
+  merged.socials = String(merged.socials || '').split('\n').map(line => {
+    const [type, label, url] = line.split('|').map(value => value.trim());
+    if (type !== 'instagram' || !/omurbek_amanbaev(?:\.ai)?/i.test(`${label || ''} ${url || ''}`)) return line;
+    return `instagram|@omurbek_amanbaev.ai|${INSTAGRAM_URL}`;
+  }).join('\n');
   return merged;
 };
 // Placeholders are retained for projects and FAQ; partner and review sections stay hidden until real records are added.
@@ -31,9 +37,9 @@ interface Ctx { content: Content; loading: boolean }
 const C = createContext<Ctx>({ content: base, loading: false });
 export const useContent = () => useContext(C);
 export function ContentProvider({ children }: { children: ReactNode }) {
-  const [s, set] = useState<Ctx>({ content: base, loading: !!API });
+  const [s, set] = useState<Ctx>({ content: base, loading: API_ENABLED });
   useEffect(() => {
-    if (!API) return;                                    // design mode: built-in content only
+    if (!API_ENABLED) return;                            // design mode: built-in content only
     let disposed = false, hasLoaded = false, revision = 0, timer: number | undefined;
     const refresh = async () => {
       const currentRevision = ++revision;

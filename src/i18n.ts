@@ -11,5 +11,6 @@ i18n/* .use(LanguageDetector) */.use(initReactI18next).init({
 });
 // fill keys that are missing in the json files (deep merge, existing values are kept)
 Object.entries(extra).forEach(([lng, bundle]) => i18n.addResourceBundle(lng, 'translation', bundle, true, false));
+document.documentElement.lang = 'ru';
 i18n.on('languageChanged', l => { document.documentElement.lang = l.slice(0, 2); });
 export default i18n;
