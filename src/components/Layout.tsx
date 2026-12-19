@@ -33,8 +33,8 @@ function LanguageSwitcher({ mobile = false }: { mobile?: boolean }) {
     <div ref={root} className="relative">
       <button type="button" aria-label={t('language.current', { language: t(`language.${lang}`) })}
         aria-haspopup="menu" aria-expanded={open} aria-controls={menuId} onClick={() => setOpen(value => !value)}
-        className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[#176be9] bg-[#176be9] px-3 text-xs font-bold uppercase !text-white shadow-[0_6px_18px_rgba(23,107,233,.25)] transition hover:border-[#0b57e8] hover:bg-[#0b57e8]">
-        <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>
+        className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-[#176be9] bg-[#176be9] px-2 text-[11px] font-bold uppercase !text-white shadow-[0_6px_18px_rgba(23,107,233,.25)] transition hover:border-[#0b57e8] hover:bg-[#0b57e8] lg:min-h-10 lg:gap-2 lg:px-3 lg:text-xs">
+        <svg aria-hidden viewBox="0 0 24 24" className="h-3.5 w-3.5 lg:h-4 lg:w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>
         <span>{lang.toUpperCase()}</span>
         <svg aria-hidden viewBox="0 0 16 16" className={`h-3.5 w-3.5 transition-transform ${open ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="m3 6 5 5 5-5" /></svg>
       </button>
@@ -90,7 +90,7 @@ function Header() {
               <LanguageSwitcher />
               {themeToggle}
             </nav>
-            <span className="lg:hidden">{themeToggle}</span>
+            <span className="lg:hidden"><LanguageSwitcher /></span>
             <button className="grid h-11 w-11 place-items-center rounded-full border border-white/30 lg:hidden" aria-label={t('nav.menu')} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(true)}>
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden><path d="M5 8h14M5 12h14M5 16h14" /></svg>
             </button>
@@ -110,7 +110,7 @@ function Header() {
           {phone && <a href={tel} className="block rounded-xl px-4 py-3 text-[15px] text-white hover:bg-white/10">{phone}</a>}
           {LINKS.map(([to, k]) => <NavLink key={to} to={to} className={side} onClick={() => setOpen(false)}>{t(`nav.${k}`)}</NavLink>)}
         </nav>
-        <div className="mt-auto pt-8"><LanguageSwitcher mobile /></div>
+        <div className="mt-auto pt-8">{themeToggle}</div>
       </aside>
     </>
   );
